@@ -10,7 +10,7 @@ import { CircleReveal, Reveal, StaggerWords } from "@/components/ui/Reveal";
 import { VideoTile } from "@/components/ui/VideoTile";
 import { ButtonLink } from "@/components/ui/Button";
 
-/** "Before there was Ryflo, there was Ryana." — three cinematic chapters joined by a ribbon. */
+/** "A record holder, raising record makers." — three cinematic chapters joined by a ribbon. */
 export function Story() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -59,15 +59,15 @@ export function Story() {
             <p className="eyebrow text-rose">Meet Ryana</p>
           </Reveal>
           <h2 id="story-title" className="display mt-5 text-[clamp(2.8rem,8vw,7rem)]">
-            <StaggerWords text="Before there was Ryflo," />
+            <StaggerWords text="A record holder," />
             <br />
             <em>
-              <StaggerWords text="there was Ryana." delay={0.25} />
+              <StaggerWords text="raising record makers." delay={0.25} />
             </em>
           </h2>
           <Reveal delay={0.3}>
-            <p className="mx-auto mt-7 max-w-xl text-lg text-wine/75">
-              An artist, a dancer, a hooper, and someone who believes that movement is its own kind of magic.
+            <p className="mx-auto mt-7 max-w-xl text-balance text-lg text-wine/75">
+              Dancer, hooper and teacher — now her students are setting records too.
             </p>
           </Reveal>
         </header>

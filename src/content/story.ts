@@ -32,8 +32,8 @@ export const chapters = [
     kicker: "Colour, light, individuality",
     teaser: "A love of tapes and colour became Ryflo — so every hoop can be as unique as its hooper.",
     body: "Ryana has always loved playing with tapes, shades and colours, convinced that a hoop should reflect the person spinning it. That love became Ryflo: holographic tapes you can buy on their own or on a hula hoop customised just for you — so your hoop is as unique as your flow.",
-    image: img("products/tapes/collection-stack-market", "Ryana holding a stack of colourful Ryflo tapes outdoors"),
-    caption: "The first Ryflo collection",
+    image: img("products/tapes/rainbow-studio", "Ryflo holographic tape rolls photographed in the studio"),
+    caption: "The Ryflo collection",
   },
 ] as const;
 

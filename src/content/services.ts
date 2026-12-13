@@ -75,8 +75,8 @@ export const recordAttempters = ["Myself", "My child", "A student or team", "A s
 
 /**
  * Record-day photographs from the supplied folder.
- * TODO(Ryana): confirm these hoopers trained with you before saying so on the page,
- * and that their families are happy for the photos to appear here.
+ * Ryana's students who set records (confirmed by the client, Dec 2026).
+ * TODO(Ryana): confirm the families are happy for these photos to appear here.
  */
 export const recordGallery = [
   img("ryana/record/record-day-1", "A young hooper with her India Book of Records certificate, medal and the 2026 edition"),
