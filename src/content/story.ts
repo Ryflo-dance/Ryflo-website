@@ -10,19 +10,18 @@ export const chapters = [
     number: "01",
     title: "The Dancer",
     kicker: "Rhythm, discipline, expression",
-    teaser: "It began with Bharatanatyam — years of classical training in rhythm and expression.",
-    body: "Long before the hoops, there was Bharatanatyam. Years of classical training taught Ryana to listen to rhythm with her whole body — the precision of footwork, the storytelling in a glance, the discipline of practice. That foundation still lives in every move she makes.",
-    image: img("ryana/portraits/ryana-studio-portrait", "Portrait of Ryana"),
-    caption: "Ryana Singh",
-    // TODO(Ryana): replace with a Bharatanatyam performance photograph.
+    teaser: "Dancing since the age of three, and training in Bharatanatyam from eleven.",
+    body: "Ryana has been dancing since she was three — it has been part of her life for as long as she can remember. At eleven she began formal training in Bharatanatyam, falling deeper in love with the classical form and sharpening her sense of rhythm, movement and expression. A childhood passion slowly grew into a lifelong path of dance, dedication and self-expression.",
+    image: img("ryana/dance/dance-mudra", "Ryana in a red dress holding a dance mudra by the river"),
+    caption: "Semi-classical dance",
   },
   {
     id: "hooper",
     number: "02",
     title: "The Hooper",
     kicker: "Circles, momentum, play",
-    teaser: "Then came the hoop, and a new language of spins, isolations and flow.",
-    body: "Then came the hoop — and a new way to move. Rooftops at sunset, studios, stages and festival grounds: Ryana turned the simple circle into a performance language of spins, isolations and flow.",
+    teaser: "A hoop picked up for fun at six became a self-taught passion — and then a profession.",
+    body: "At six, Ryana picked up a hula hoop just for fun. Through her school years she taught herself trick after trick — hours of practice, plenty of experimenting and more than a few YouTube tutorials. The hobby became a passion, and once school was done she chose to hoop professionally and began formal training in the art.",
     video: videos.goldenHour,
     caption: "Golden hour flow",
   },
@@ -31,8 +30,8 @@ export const chapters = [
     number: "03",
     title: "The Creator",
     kicker: "Colour, light, individuality",
-    teaser: "Years on stage became Ryflo — holographic tapes picked by a hooper's eye.",
-    body: "After years of expressing herself through movement, Ryana wanted to help others make their hoops as unique as their own flow. Ryflo was born — holographic tapes chosen by a hooper's eye, made to catch the light mid-spin.",
+    teaser: "A love of tapes and colour became Ryflo — so every hoop can be as unique as its hooper.",
+    body: "Ryana has always loved playing with tapes, shades and colours, convinced that a hoop should reflect the person spinning it. That love became Ryflo: holographic tapes you can buy on their own or on a hula hoop customised just for you — so your hoop is as unique as your flow.",
     image: img("products/tapes/collection-stack-market", "Ryana holding a stack of colourful Ryflo tapes outdoors"),
     caption: "The first Ryflo collection",
   },
@@ -60,12 +59,36 @@ export const record = {
 
 /** Milestones shown on /about. Only items supported by supplied material. */
 export const milestones = [
-  { label: "Classical roots", text: "Trained in Bharatanatyam — the foundation of her musicality and expression." },
-  { label: "College", text: "President of her college dance society, leading a team across inter-college circuits." },
-  { label: "On stage", text: "Performs hoop flow at events, festivals and flow-art gatherings." },
-  { label: "Teaching", text: "Teaches young hoopers in studio groups and live online sessions." },
-  { label: "Record", text: "Became an India Book of Records holder in the 2026 edition." },
-  { label: "Ryflo", text: "Founded Ryflo to bring performance-ready shine to every hooper's hoop." },
+  {
+    label: "Classical roots",
+    text: "Bharatanatyam training from the age of eleven — the root of her rhythm and expression.",
+    image: img("ryana/dance/dance-arms-raised", "Ryana in a classical pose by the river"),
+  },
+  {
+    label: "College",
+    text: "President of her college dance society, leading a team across inter-college circuits.",
+    image: img("ryana/archive/archive-dance-society-day", "A college dance group photo outdoors"),
+  },
+  {
+    label: "On stage",
+    text: "Brings hoop flow and dance to events, festivals and flow-art and dance meet-ups.",
+    image: img("ryana/stage/fire-hoop-stage", "Ryana spinning a fire hoop on stage"),
+  },
+  {
+    label: "Teaching",
+    text: "Shares her craft with young hoopers and dancers, in the studio and in live online classes.",
+    image: img("ryana/teaching/ryana-teaching-laugh", "Ryana laughing as she teaches a young student"),
+  },
+  {
+    label: "Record",
+    text: "Became an India Book of Records holder in the 2026 edition.",
+    image: img("ryana/portraits/ryana-medal-kiss", "Ryana kissing her India Book of Records medal"),
+  },
+  {
+    label: "Ryflo",
+    text: "Founded Ryflo to bring performance-ready shine to every hooper's hoop.",
+    image: img("products/tapes/collection-studio", "Every Ryflo tape colour together"),
+  },
 ];
 
 export const archive = [
@@ -76,4 +99,10 @@ export const archive = [
   img("ryana/archive/archive-republic-day", "School Republic Day performance with the tricolour"),
   img("ryana/archive/archive-stage", "School stage competition"),
   img("ryana/archive/archive-college", "College group photograph"),
+  img("ryana/stage/award-umang-24", "An award moment on stage at UMANG '24"),
+  img("ryana/stage/award-annual-day", "Ryana receiving a prize at a college annual day"),
+  img("ryana/archive/archive-dance-society-day", "A dance group photo outdoors"),
+  img("ryana/stage/award-college-podium", "Ryana being honoured at a college podium"),
+  img("ryana/archive/archive-dance-society-night", "A dance team together after an evening show"),
+  img("ryana/stage/award-solo-dance", "Ryana receiving a certificate at a dance competition"),
 ];

@@ -49,10 +49,15 @@ export const eventTypes = [
 
 export const performanceReel = [
   videos.rooftop,
+  videos.festivalStage,
+  videos.fireHoop,
   videos.flowArt,
   videos.goldenHour,
+  videos.whiteRoom,
   videos.skates,
+  videos.semiClassical,
   videos.theSwitch,
+  videos.danceStudio,
   videos.studio,
 ];
 
@@ -61,6 +66,7 @@ export const studentGallery = [
   img("ryana/hooping/student-flow-3", "Student in a standing split with a hoop at the ankle"),
   img("ryana/hooping/student-flow-6", "Student framed by hoops"),
   img("ryana/hooping/student-flow-9", "Student spinning hoops on arm and waist"),
+  img("ryana/hooping/student-flow-11", "A young hooper spinning hoops on her arms and waist in the studio"),
   img("ryana/teaching/ryana-with-students", "Ryana with her young students"),
 ];
 

@@ -9,6 +9,8 @@ import { recordGallery } from "@/content/services";
 import { record } from "@/content/story";
 import { cn } from "@/lib/format";
 import { Hoop } from "@/components/ui/Hoop";
+import { VideoTile } from "@/components/ui/VideoTile";
+import { videos } from "@/content/media";
 
 const hero = record.images.hero;
 
@@ -59,6 +61,17 @@ export default function RecordWithRyanaPage() {
               </Reveal>
             ))}
           </ul>
+          <Reveal className="mt-20 grid items-center gap-8 md:grid-cols-[1.4fr_1fr] md:gap-14">
+            <div className="aspect-video overflow-hidden rounded-[2rem] bg-ink">
+              <VideoTile video={videos.inTheNews} />
+            </div>
+            <div>
+              <p className="eyebrow text-rose">On the news</p>
+              <p className="display mt-4 text-[clamp(1.8rem,3.4vw,2.8rem)] leading-tight">
+                Ryana&apos;s record, <em>as it aired on TV.</em>
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 

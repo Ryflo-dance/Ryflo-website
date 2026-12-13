@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { archive, chapters, milestones, record } from "@/content/story";
-import { img, videos } from "@/content/media";
+import { videos } from "@/content/media";
 import { RecordShowcase } from "@/components/home/RecordShowcase";
 import { Hoop } from "@/components/ui/Hoop";
 import { CircularText } from "@/components/ui/CircularText";
@@ -18,7 +18,6 @@ export const metadata: Metadata = {
 };
 
 const portrait = record.images.portrait;
-const teaching = img("ryana/teaching/ryana-teaching-laugh", "Ryana laughing as she teaches a young student");
 
 export default function AboutPage() {
   return (
@@ -92,23 +91,41 @@ export default function AboutPage() {
       </section>
 
       {/* milestones */}
-      <section className="bg-cream py-24 md:py-32" aria-labelledby="milestones-title">
-        <div className="mx-auto grid max-w-[1440px] gap-16 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-10">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow text-rose">Milestones</p>
-            <h2 id="milestones-title" className="display mt-5 text-[clamp(2.6rem,6vw,5rem)]">
-              A journey <em>in circles.</em>
-            </h2>
-            <div className="mt-10 hidden aspect-[4/3] overflow-hidden rounded-[2.5rem] lg:block">
-              <Image src={teaching.src} alt={teaching.alt} width={teaching.width} height={teaching.height} sizes="35vw" className="h-full w-full object-cover" />
+      <section className="relative overflow-hidden bg-cream py-24 md:py-32" aria-labelledby="milestones-title">
+        <div aria-hidden className="pointer-events-none absolute -right-40 top-10 hidden w-[520px] opacity-40 lg:block">
+          <Hoop thickness={1.4} speed={30} seams={false} />
+        </div>
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow text-rose">Milestones</p>
+              <h2 id="milestones-title" className="display mt-5 text-[clamp(2.6rem,6vw,5rem)]">
+                A journey <em>in circles.</em>
+              </h2>
             </div>
-          </div>
-          <ol className="relative border-l-2 border-dashed border-rose/40 pl-10">
+            <p className="max-w-sm text-lg text-wine/70">Six turns of the hoop — from the first classical steps to a brand of her own.</p>
+          </Reveal>
+
+          <ol className="mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {milestones.map((m, i) => (
-              <Reveal as="li" key={m.label} delay={i * 0.05} className="relative pb-14 last:pb-0">
-                <span aria-hidden className="absolute -left-[3.05rem] top-1 h-5 w-5 rounded-full holo-surface ring-4 ring-cream" />
-                <p className="eyebrow text-wine/50">{m.label}</p>
-                <p className="display mt-3 text-[clamp(1.6rem,3vw,2.4rem)] leading-tight">{m.text}</p>
+              <Reveal as="li" key={m.label} delay={(i % 3) * 0.08} className={cn("group", i % 3 === 1 && "lg:mt-16")}>
+                <div className="relative">
+                  <div className={cn("aspect-[4/5] overflow-hidden bg-blush", i % 2 ? "rounded-[2rem]" : "rounded-t-full rounded-b-[2rem]")}>
+                    <Image
+                      src={m.image.src}
+                      alt={m.image.alt}
+                      width={m.image.width}
+                      height={m.image.height}
+                      sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <span className="display absolute -bottom-6 left-5 grid h-14 w-14 place-items-center rounded-full bg-wine text-xl text-blush ring-4 ring-cream">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <p className="eyebrow mt-10 text-rose">{m.label}</p>
+                <p className="mt-3 max-w-sm text-lg leading-snug text-wine/80">{m.text}</p>
               </Reveal>
             ))}
           </ol>
@@ -125,7 +142,7 @@ export default function AboutPage() {
             <h2 id="archive-title" className="display mt-5 text-[clamp(2.6rem,6vw,5rem)]">
               Always <em>on stage.</em>
             </h2>
-            <p className="mt-5 text-lg text-wine/75">Pages from school and college yearbooks — a life that has always been about dance and performance.</p>
+            <p className="mt-5 text-lg text-wine/75">Yearbook pages, prize days and stage nights — a life that has always been about dance and performance.</p>
           </div>
           <ul className="mt-14 columns-2 gap-5 md:columns-3 lg:columns-4">
             {archive.map((a, i) => (
@@ -139,7 +156,7 @@ export default function AboutPage() {
             ))}
             <li className="mb-5 break-inside-avoid">
               <div className="aspect-[9/16] overflow-hidden rounded-xl">
-                <VideoTile video={videos.studio} />
+                <VideoTile video={videos.childhood} />
               </div>
             </li>
           </ul>

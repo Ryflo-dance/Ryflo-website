@@ -40,6 +40,7 @@ export const products: Product[] = [
     description:
       "A dreamy, opalescent wrap that flickers between lilac, ice-blue and pearl as your hoop turns. Understated in daylight, quietly magical under stage lights.",
     images: [
+      img("products/tapes/lilac-studio", "Lilac holographic tape rolls on a soft studio backdrop"),
       img("products/tapes/lilac-1", "Rolls of Lilac holographic hoop tape held in hand"),
       img("products/tapes/lilac-2", "Lilac tape catching aqua and pink reflections"),
     ],
@@ -56,6 +57,7 @@ export const products: Product[] = [
     description:
       "Playful, punchy and unmistakably Ryflo. Bubblegum Pink flashes from candy pink to electric violet with every rotation.",
     images: [
+      img("products/tapes/bubblegum-pink-studio", "Bubblegum Pink tape rolls stacked in the studio"),
       img("products/tapes/bubblegum-pink-1", "Bubblegum Pink holographic tape rolls"),
       img("products/tapes/bubblegum-pink-2", "Bubblegum Pink tape in soft daylight"),
     ],
@@ -71,7 +73,10 @@ export const products: Product[] = [
     tagline: "Peach, periwinkle and a sugar-spun glow.",
     description:
       "A sunset in a roll — warm peach melting into periwinkle and blush. Made for flowy, dreamy routines.",
-    images: [img("products/tapes/cotton-candy-1", "Cotton Candy holographic tape with peach and periwinkle tones")],
+    images: [
+      img("products/tapes/cotton-candy-studio", "Cotton Candy tape rolls shifting from peach to blue"),
+      img("products/tapes/cotton-candy-1", "Cotton Candy holographic tape with peach and periwinkle tones"),
+    ],
     finish: { palette: ["#8f86f5", "#f7ad78", "#f4b5e0", "#8fd3f2"], shine: "#fff3e6" },
   },
   {
@@ -85,6 +90,7 @@ export const products: Product[] = [
     description:
       "Warm gold that turns zesty green and coral as it catches the light. Bright, sunny and full of energy.",
     images: [
+      img("products/tapes/kiwi-gold-studio", "Kiwi Gold tape rolls glinting green and gold"),
       img("products/tapes/kiwi-gold-1", "Kiwi Gold holographic tape rolls"),
       img("products/tapes/kiwi-gold-2", "Stack of Kiwi Gold tape with lime reflections"),
     ],
@@ -100,7 +106,10 @@ export const products: Product[] = [
     tagline: "Every colour, every spin.",
     description:
       "A full-spectrum holographic finish that throws colour in every direction. For hoopers who want to be seen from the back row.",
-    images: [img("products/tapes/rainbow-1", "Rainbow holographic tape with blue and pink reflections")],
+    images: [
+      img("products/tapes/rainbow-studio", "Rainbow holographic tape rolls in the studio"),
+      img("products/tapes/rainbow-1", "Rainbow holographic tape with blue and pink reflections"),
+    ],
     finish: { palette: ["#6b7bff", "#ff6bb5", "#ffd56b", "#63e0c6"], shine: "#ffffff" },
   },
   {
@@ -114,6 +123,7 @@ export const products: Product[] = [
     description:
       "Juicy coral and tangerine that glints gold at the edges. Pure joy on a sunny afternoon or under warm stage lights.",
     images: [
+      img("products/tapes/orange-pop-studio", "Orange Pop tape rolls in warm studio light"),
       img("products/tapes/orange-pop-1", "Orange Pop holographic tape in coral and pink"),
       img("products/tapes/orange-pop-2", "Orange Pop tape with golden tones"),
     ],
@@ -130,6 +140,7 @@ export const products: Product[] = [
     description:
       "Our boldest finish. Neon Lemon glows acid-green with flashes of orange — and really comes alive under blacklight.",
     images: [
+      img("products/tapes/neon-lemon-studio", "A roll of Neon Lemon tape glowing against blue"),
       img("products/tapes/neon-lemon-2", "Neon Lemon holographic tape glowing green"),
       img("products/tapes/neon-lemon-1", "Neon Lemon tape glowing under UV light"),
     ],
@@ -145,7 +156,10 @@ export const products: Product[] = [
     tagline: "A hoop wrapped in the Ryflo finish of your choice.",
     description:
       "Ready-to-flow hoops are on the way. Tell us what you are looking for and Ryana will get back to you personally.",
-    images: [img("products/tapes/collection-stack-night", "A stack of Ryflo tapes in every colour")],
+    images: [
+      img("products/tapes/collection-studio", "Every Ryflo tape colour together in the studio"),
+      img("products/tapes/collection-stack-night", "A stack of Ryflo tapes in every colour"),
+    ],
     finish: { palette: ["#ff6bb5", "#9a8cff", "#6be0c8", "#ffd56b"], shine: "#ffffff" },
   },
 ];
