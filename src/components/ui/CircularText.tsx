@@ -3,7 +3,7 @@ import { cn } from "@/lib/format";
 
 /** Text set on a circle that slowly rotates. Purely decorative. */
 export function CircularText({
-  text = "FIND YOUR FLOW • FIND YOUR FLOW • ",
+  text = "RYFLO • SPIN • SHINE • ",
   className,
   duration = 22,
   reverse,

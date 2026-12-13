@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="h" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff7fbf"/>
+      <stop offset=".35" stop-color="#a58cff"/>
+      <stop offset=".65" stop-color="#5fd0e6"/>
+      <stop offset="1" stop-color="#ff7fbf"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#580b1d"/>
+  <!-- far half of the hoop, behind the letter -->
+  <path d="M7 36 A25 8 0 0 1 57 36" transform="rotate(-12 32 36)" fill="none" stroke="url(#h)" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+  <text x="32" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="42" fill="#fdeee9">R</text>
+  <!-- near half, in front -->
+  <path d="M57 36 A25 8 0 0 1 7 36" transform="rotate(-12 32 36)" fill="none" stroke="url(#h)" stroke-width="4" stroke-linecap="round"/>
+</svg>

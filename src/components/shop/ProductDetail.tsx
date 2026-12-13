@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Minus, Plus, Truck } from "lucide-react";
+import { Check, Truck } from "lucide-react";
+import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { purchasable, statusLabel, type Product } from "@/content/products";
 import { site } from "@/content/site";
 import { formatINR, cn } from "@/lib/format";
@@ -72,7 +73,6 @@ export function ProductDetail({ product }: { product: Product }) {
           <p className="text-3xl font-semibold">{formatINR(product.price)}</p>
           <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", canBuy ? "bg-blush text-wine" : "bg-wine/10 text-wine/70")}>{statusLabel[product.status]}</span>
         </div>
-        {product.price !== null && <p className="mt-1 text-sm text-wine/60">Shipping confirmed at checkout</p>}
 
         <p className="mt-8 max-w-lg text-lg leading-relaxed text-wine/80">{product.description}</p>
 
@@ -92,15 +92,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
         {canBuy ? (
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <div className="flex h-14 items-center rounded-full border-[1.5px] border-wine/30" role="group" aria-label="Quantity">
-              <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="grid h-full w-12 place-items-center rounded-l-full hover:bg-wine/5">
-                <Minus className="h-4 w-4" />
-              </button>
-              <output aria-live="polite" className="w-8 text-center font-semibold">{qty}</output>
-              <button onClick={() => setQty((q) => Math.min(20, q + 1))} aria-label="Increase quantity" className="grid h-full w-12 place-items-center rounded-r-full hover:bg-wine/5">
-                <Plus className="h-4 w-4" />
-              </button>
-            </div>
+            <QuantityStepper value={qty} onChange={setQty} />
             <Button
               size="lg"
               onClick={() => {

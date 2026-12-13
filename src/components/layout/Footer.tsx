@@ -16,7 +16,7 @@ export function Footer() {
         <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Logo className="text-[clamp(4rem,10vw,7rem)] text-blush" />
-            <p className="mt-4 max-w-sm font-serif text-2xl italic text-blush/85">Find your flow.</p>
+            <p className="mt-4 max-w-sm font-serif text-2xl italic text-blush/85">Holographic hoop tapes by Ryana Singh.</p>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-blush/70">
               Holographic hoop tapes, hula hoop classes and live performances — from the world of {site.founder}.
             </p>
@@ -44,6 +44,11 @@ export function Footer() {
               <li>
                 <Link href="/classes#enquire" className="underline-offset-4 hover:underline">
                   Learn with Ryana
+                </Link>
+              </li>
+              <li>
+                <Link href="/record-with-ryana" className="underline-offset-4 hover:underline">
+                  Record with Ryana
                 </Link>
               </li>
               <li>

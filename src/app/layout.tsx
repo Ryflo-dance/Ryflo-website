@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, DM_Sans } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { CartProvider } from "@/lib/cart";
@@ -8,10 +8,12 @@ import { Footer } from "@/components/layout/Footer";
 import { HoopCursor } from "@/components/layout/HoopCursor";
 import { IntroLoader, introBootScript } from "@/components/layout/IntroLoader";
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+// Display face. Swap this one import to change every headline on the site.
+const display = Fraunces({
+  variable: "--font-display",
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
   display: "swap",
 });
 
@@ -55,7 +57,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${bodoni.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${display.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
         <noscript>

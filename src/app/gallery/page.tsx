@@ -12,9 +12,9 @@ export default function GalleryPage() {
     <>
       <PageHeader
         eyebrow="Gallery"
-        title="A little glimpse"
-        accent="into the flow."
-        intro="Performances, classes, record day, tapes catching the light — a scrapbook from Ryana's world."
+        title="Rooftops, stages"
+        accent="& studio floors."
+        intro="Performances, classes, record day and old yearbook pages — a scrapbook from Ryana's world."
       />
       <section className="bg-ivory py-20 md:py-28">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">

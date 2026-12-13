@@ -6,13 +6,13 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { record } from "@/content/story";
 import { Hoop } from "@/components/ui/Hoop";
 import { Reveal, StaggerWords, CircleReveal } from "@/components/ui/Reveal";
-import { ButtonLink } from "@/components/ui/Button";
 import { Sparkles } from "@/components/ui/Sparkles";
+import { ButtonLink } from "@/components/ui/Button";
 
 const gold = { palette: ["#f6d58a", "#fff1c9", "#d9a84e", "#ffe7a8"], shine: "#ffffff" };
 
 /** India Book of Records — framed certificate with subtle 3D depth. */
-export function RecordShowcase({ showCta = true }: { showCta?: boolean }) {
+export function RecordShowcase() {
   const frame = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const rx = useMotionValue(0);
@@ -61,16 +61,13 @@ export function RecordShowcase({ showCta = true }: { showCta?: boolean }) {
             </Reveal>
 
             <Reveal delay={0.3}>
-              <p className="eyebrow mt-10 text-blush/50">India Book of Records holder</p>
-              <p className="mt-3 max-w-lg text-xl leading-snug text-blush md:text-2xl">{record.title}.</p>
+              <p className="mt-10 max-w-lg text-xl leading-snug text-blush md:text-2xl">{record.title}.</p>
               {record.date && <p className="mt-2 text-sm text-blush/60">Certified {record.date}</p>}
-              {showCta && (
-                <div className="mt-10">
-                  <ButtonLink href="/about#record" variant="holo" size="lg">
-                    Explore the achievement
-                  </ButtonLink>
-                </div>
-              )}
+              <div className="mt-10">
+                <ButtonLink href="/record-with-ryana" variant="holo" size="lg">
+                  Record with Ryana
+                </ButtonLink>
+              </div>
             </Reveal>
           </div>
 

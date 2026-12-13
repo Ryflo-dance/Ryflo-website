@@ -4,7 +4,7 @@ import { Reveal, StaggerWords, CircleReveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { VideoTile } from "@/components/ui/VideoTile";
 
-const a = img("ryana/portraits/ryana-studio-portrait", "Studio portrait of Ryana");
+const a = img("ryana/record/record-day-hug", "Ryana with a young hooper and a record certificate");
 const b = img("ryana/portraits/ryana-medal-kiss", "Ryana kissing her India Book of Records medal");
 const c = img("ryana/teaching/ryana-with-students", "Ryana with her young students");
 const d = img("ryana/hooping/student-flow-1", "A student balancing several hoops");
@@ -20,7 +20,7 @@ export function GalleryTeaser() {
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="text-center">
           <Reveal>
-            <p className="eyebrow text-rose">Performance gallery</p>
+            <p className="eyebrow text-rose">Gallery</p>
           </Reveal>
           <h2 id="gallery-title" className="display mt-5 text-[clamp(2.8rem,7vw,6rem)]">
             <StaggerWords text="A little glimpse" />
@@ -34,7 +34,7 @@ export function GalleryTeaser() {
             <Pic i={a} sizes="(min-width:768px) 25vw, 50vw" />
           </CircleReveal>
           <CircleReveal delay={0.1} className="col-span-3 aspect-[3/4] overflow-hidden rounded-3xl md:col-span-3 md:row-span-6 md:mt-10 md:aspect-auto">
-            <VideoTile video={videos.skates} />
+            <VideoTile video={videos.online2} />
           </CircleReveal>
           <CircleReveal delay={0.15} className="col-span-3 aspect-square overflow-hidden rounded-full md:col-span-3 md:row-span-3 md:aspect-auto">
             <Pic i={b} sizes="(min-width:768px) 25vw, 50vw" className="h-full w-full object-cover object-top" />

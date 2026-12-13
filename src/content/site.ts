@@ -27,6 +27,7 @@ export const nav = [
   { href: "/shop", label: "Shop" },
   { href: "/classes", label: "Classes" },
   { href: "/performances", label: "Performances" },
+  { href: "/record-with-ryana", label: "Records" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ] as const;

@@ -1,9 +1,10 @@
 "use client";
 
+import { FormField, errorProps } from "./FormField";
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Loader2, MessageCircle } from "lucide-react";
-import { classLocations, classOfferings, eventTypes, experienceLevels } from "@/content/services";
+import { classLocations, classOfferings, eventTypes, experienceLevels, recordAttempters } from "@/content/services";
 import { site, whatsappLink } from "@/content/site";
 import { enquirySchema, type EnquiryKind, type EnquiryResponse } from "@/lib/enquiry";
 import { Button } from "@/components/ui/Button";
@@ -38,6 +39,15 @@ const FIELDS: Record<EnquiryKind, FieldDef[]> = {
     { name: "audience", label: "Expected audience size (optional)", type: "text", placeholder: "e.g. 150 guests", half: true },
     { name: "message", label: "Event details", type: "textarea", required: true, placeholder: "The occasion, the vibe, performance length, stage or space…" },
   ],
+  record: [
+    { name: "name", label: "Your name", type: "text", required: true, autoComplete: "name", half: true },
+    { name: "email", label: "Email", type: "email", required: true, autoComplete: "email", half: true },
+    { name: "phone", label: "Phone / WhatsApp", type: "tel", required: true, autoComplete: "tel", half: true },
+    { name: "attempter", label: "Who's attempting?", type: "select", required: true, options: opts(recordAttempters), half: true },
+    { name: "age", label: "Age (optional)", type: "text", placeholder: "e.g. 7", half: true },
+    { name: "level", label: "Hooping level", type: "select", required: true, options: opts(experienceLevels), half: true },
+    { name: "idea", label: "Your record idea", type: "textarea", required: true, placeholder: "A spin count, a time, a trick — or simply 'not sure yet'. Add any timeline or questions too." },
+  ],
   contact: [
     { name: "name", label: "Name", type: "text", required: true, autoComplete: "name", half: true },
     { name: "email", label: "Email", type: "email", required: true, autoComplete: "email", half: true },
@@ -48,16 +58,17 @@ const FIELDS: Record<EnquiryKind, FieldDef[]> = {
       type: "select",
       required: true,
       half: true,
-      options: opts(["Order or product question", "Classes", "Performances", "Collaboration", "Something else"]),
+      options: opts(["Order or product question", "Classes", "Performances", "Record attempts", "Collaboration", "Something else"]),
     },
     { name: "message", label: "Message", type: "textarea", required: true },
   ],
 };
 
-const SUBMIT: Record<EnquiryKind, string> = { class: "Learn with Ryana", booking: "Submit enquiry", contact: "Send message" };
+const SUBMIT: Record<EnquiryKind, string> = { class: "Learn with Ryana", booking: "Submit enquiry", record: "Start the conversation", contact: "Send message" };
 const SUCCESS: Record<EnquiryKind, { title: string; text: string }> = {
   class: { title: "Your flow starts soon.", text: "Thank you! Ryana has your class enquiry and will get back to you personally." },
   booking: { title: "Let's make it unforgettable.", text: "Thank you! Your booking enquiry is in — Ryana will be in touch to talk details." },
+  record: { title: "Dream big — it's in.", text: "Thank you! Ryana has your record enquiry and will get back to you personally." },
   contact: { title: "Message received.", text: "Thank you for reaching out — we'll reply as soon as we can." },
 };
 
@@ -186,17 +197,19 @@ export function EnquiryForm({
             id,
             name: f.name,
             required: f.required,
-            "aria-invalid": err ? true : undefined,
-            "aria-describedby": err ? `${id}-err` : undefined,
+            ...errorProps(id, err),
             className: "field",
             defaultValue: defaults[f.name],
           } as const;
           return (
-            <div key={f.name} className={cn(f.type === "textarea" || !("half" in f && f.half) ? "sm:col-span-2" : "")}>
-              <label htmlFor={id} className="eyebrow block text-[0.66rem] text-wine/70">
-                {f.label}
-                {f.required && <span aria-hidden> *</span>}
-              </label>
+            <FormField
+              key={f.name}
+              id={id}
+              label={f.label}
+              required={f.required}
+              error={err}
+              wide={f.type === "textarea" || !("half" in f && f.half)}
+            >
               {f.type === "textarea" ? (
                 <textarea {...common} rows={4} placeholder={f.placeholder} className="field resize-y" />
               ) : f.type === "select" ? (
@@ -218,12 +231,7 @@ export function EnquiryForm({
                   placeholder={"placeholder" in f ? f.placeholder : undefined}
                 />
               )}
-              {err && (
-                <p id={`${id}-err`} className="mt-1.5 text-sm text-[#c0264a]">
-                  {err}
-                </p>
-              )}
-            </div>
+            </FormField>
           );
         })}
       </div>

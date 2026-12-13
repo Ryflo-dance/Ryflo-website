@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 const shortcuts = [
   { href: "/classes#enquire", label: "Class enquiries" },
   { href: "/performances#book", label: "Performance bookings" },
+  { href: "/record-with-ryana#enquire", label: "Record attempts" },
   { href: "/shop", label: "Shop the tapes" },
 ];
 

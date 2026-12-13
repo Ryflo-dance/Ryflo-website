@@ -14,9 +14,9 @@ export default function ShopPage() {
     <>
       <PageHeader
         eyebrow="The Ryflo Shop"
-        title="Your hoop deserves"
-        accent="a little sparkle."
-        intro="Discover tapes and hoops made to move, shine, and stand out."
+        title="Seven finishes,"
+        accent="endless spins."
+        intro="Holographic hoop tapes picked by a performer — tap any tape for its full colour story, or try it on the spinning hoop below."
       />
       <Marquee className="holo-surface text-wine" items={["Lilac", "Bubblegum Pink", "Cotton Candy", "Kiwi Gold", "Rainbow", "Orange Pop", "Neon Lemon"]} />
       <section className="bg-ivory pb-28 pt-20 md:pb-40" aria-label="Products">

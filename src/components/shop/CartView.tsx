@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
+import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { useCart } from "@/lib/cart";
 import { formatINR } from "@/lib/format";
 import { ButtonLink } from "@/components/ui/Button";
@@ -62,15 +63,13 @@ export function CartView() {
                   {l.option && <p className="text-sm text-wine/60">{l.option}</p>}
                   <p className="mt-1 text-sm text-wine/70">{formatINR(l.product.price)} each</p>
                   <div className="mt-3 flex flex-wrap items-center gap-3">
-                    <div className="flex h-10 items-center rounded-full border border-wine/25" role="group" aria-label={`Quantity of ${l.product.name}`}>
-                      <button onClick={() => setQty(l.slug, l.qty - 1, l.option)} aria-label="Decrease quantity" className="grid h-full w-10 place-items-center rounded-l-full hover:bg-wine/5">
-                        <Minus className="h-3.5 w-3.5" />
-                      </button>
-                      <output aria-live="polite" className="w-7 text-center text-sm font-semibold">{l.qty}</output>
-                      <button onClick={() => setQty(l.slug, l.qty + 1, l.option)} aria-label="Increase quantity" className="grid h-full w-10 place-items-center rounded-r-full hover:bg-wine/5">
-                        <Plus className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
+                    <QuantityStepper
+                      size="sm"
+                      min={0}
+                      label={`Quantity of ${l.product.name}`}
+                      value={l.qty}
+                      onChange={(n) => setQty(l.slug, n, l.option)}
+                    />
                     <button onClick={() => remove(l.slug, l.option)} className="inline-flex items-center gap-1.5 text-sm text-wine/60 hover:text-wine" aria-label={`Remove ${l.product.name}`}>
                       <Trash2 className="h-4 w-4" /> Remove
                     </button>

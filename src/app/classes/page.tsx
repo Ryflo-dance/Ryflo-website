@@ -28,9 +28,9 @@ export default function ClassesPage() {
     <>
       <PageHeader
         eyebrow="Classes & workshops"
-        title="Your flow"
-        accent="starts here."
-        intro="Whether you're picking up a hoop for the first time or finding your next move, discover the joy of hooping with Ryana."
+        title="From first spin"
+        accent="to full routine."
+        intro="Beginner groups, advanced coaching, private sessions and workshops — in the studio or live online."
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="#enquire" size="lg">
@@ -107,7 +107,7 @@ export default function ClassesPage() {
               Learn <em>with Ryana.</em>
             </h2>
             <p className="mt-6 max-w-md text-lg text-wine/75">
-              Tell Ryana a little about yourself and what you&apos;d love to learn. She&apos;ll come back to you with
+              Tell Ryana about yourself and what you&apos;d love to learn. She&apos;ll come back to you with
               available formats, timings and fees.
             </p>
           </div>

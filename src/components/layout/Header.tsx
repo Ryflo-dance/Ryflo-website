@@ -11,6 +11,7 @@ import { cn } from "@/lib/format";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Hoop } from "@/components/ui/Hoop";
+import { SiteSearch } from "@/components/layout/SiteSearch";
 
 export function Header() {
   const pathname = usePathname();
@@ -86,7 +87,8 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="relative z-10 flex items-center gap-2 sm:gap-3">
+          <div className="relative z-10 flex items-center gap-1 sm:gap-3">
+            <SiteSearch />
             <Link
               href="/cart"
               aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
@@ -154,10 +156,14 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className="display group flex items-baseline gap-4 py-1.5 text-[clamp(2.4rem,9vw,3.6rem)] text-wine"
+                      className="display group flex items-center gap-4 py-1.5 text-[clamp(2.4rem,9vw,3.6rem)] text-wine"
                     >
                       <span className="eyebrow w-6 font-sans text-wine/40">0{i + 1}</span>
-                      <span className={cn("transition group-hover:italic", isActive(item.href) && "italic")}>{item.label}</span>
+                      <span className={cn("transition group-hover:text-rose", isActive(item.href) ? "text-wine" : "text-wine/85")}>{item.label}</span>
+                      {/* current page marker — a little holographic hoop */}
+                      {isActive(item.href) && (
+                        <span aria-hidden className="holo-surface size-3.5 rounded-full ring-2 ring-wine/15" />
+                      )}
                     </Link>
                   </motion.li>
                 ))}

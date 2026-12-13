@@ -27,6 +27,7 @@ function limited(ip: string) {
 const labels: Record<Enquiry["kind"], string> = {
   class: "Class enquiry",
   booking: "Performance booking enquiry",
+  record: "Record attempt enquiry",
   contact: "General enquiry",
 };
 

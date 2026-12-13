@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { eventTypes, performanceReel } from "@/content/services";
+import { performanceReel } from "@/content/services";
 import { videos } from "@/content/media";
 import { VideoTile } from "@/components/ui/VideoTile";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { CircularText } from "@/components/ui/CircularText";
 import { Star } from "@/components/ui/Sparkles";
-import { RecordShowcase } from "@/components/home/RecordShowcase";
+import { RecordStrip } from "@/components/home/RecordStrip";
 import { cn } from "@/lib/format";
 
 export const metadata: Metadata = {
@@ -22,9 +22,9 @@ export default function PerformancesPage() {
     <>
       <PageHeader
         eyebrow="Performances & bookings"
-        title="Let the hoops"
-        accent="steal the show."
-        intro="Bring movement, energy, and something unforgettable to your next event."
+        title="Your event,"
+        accent="in full spin."
+        intro="Live hoop sets for stages, private and corporate events, and cultural celebrations."
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="#book" size="lg">
@@ -51,20 +51,11 @@ export default function PerformancesPage() {
             <Reveal>
               <p className="eyebrow text-blush-deep">On stage</p>
               <h2 id="showreel-title" className="display mt-5 text-[clamp(2.6rem,6vw,5.4rem)]">
-                Hoop flow, <em>with a classical soul.</em>
+                Shaped to <em>the moment.</em>
               </h2>
               <p className="mt-6 max-w-lg text-lg text-blush/80">
-                Ryana blends hula hoop flow with the expressiveness of classical dance — multi-hoop sequences, spins and
-                isolations shaped to the music and the moment.
+                Multi-hoop sequences, spins and isolations — each set built around your music, your space and your crowd.
               </p>
-              <p className="eyebrow mt-10 text-blush/50">Available for</p>
-              <ul className="mt-4 flex flex-wrap gap-2.5">
-                {eventTypes.slice(0, 5).map((e) => (
-                  <li key={e} className="rounded-full border border-blush/25 px-4 py-2 text-sm">
-                    {e}
-                  </li>
-                ))}
-              </ul>
             </Reveal>
           </div>
         </div>
@@ -84,7 +75,7 @@ export default function PerformancesPage() {
         </div>
       </section>
 
-      <RecordShowcase />
+      <RecordStrip />
 
       <section id="book" className="scroll-mt-20 bg-ivory py-24 md:py-32" aria-labelledby="book-title">
         <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">

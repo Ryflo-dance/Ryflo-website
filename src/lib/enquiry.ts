@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { classLocations, eventTypes, experienceLevels, classOfferings } from "@/content/services";
+import { classLocations, eventTypes, experienceLevels, classOfferings, recordAttempters } from "@/content/services";
 
 const phone = z
   .string()
@@ -36,20 +36,30 @@ export const bookingEnquiry = z.object({
     .refine((d) => !Number.isNaN(Date.parse(d)) && new Date(d) >= new Date(new Date().toDateString()), "Choose a date in the future"),
   location: z.string().trim().min(2, "Where is the event?").max(120),
   audience: z.string().trim().max(40).optional().default(""),
-  message: z.string().trim().min(10, "Tell us a little about the event").max(2000),
+  message: z.string().trim().min(10, "Tell us about the event").max(2000),
+});
+
+export const recordEnquiry = z.object({
+  kind: z.literal("record"),
+  ...base,
+  phone,
+  attempter: z.enum(recordAttempters, { message: "Who would attempt the record?" }),
+  age: z.string().trim().max(20).optional().default(""),
+  level: z.enum(experienceLevels, { message: "Choose the current hooping level" }),
+  idea: z.string().trim().min(5, "Tell Ryana what you have in mind — even 'not sure yet' is fine").max(2000),
 });
 
 export const contactEnquiry = z.object({
   kind: z.literal("contact"),
   ...base,
   phone: z.string().trim().max(20).optional().default(""),
-  subject: z.enum(["Order or product question", "Classes", "Performances", "Collaboration", "Something else"], {
+  subject: z.enum(["Order or product question", "Classes", "Performances", "Record attempts", "Collaboration", "Something else"], {
     message: "Choose a topic",
   }),
   message: z.string().trim().min(10, "Tell us a little more").max(2000),
 });
 
-export const enquirySchema = z.discriminatedUnion("kind", [classEnquiry, bookingEnquiry, contactEnquiry]);
+export const enquirySchema = z.discriminatedUnion("kind", [classEnquiry, bookingEnquiry, recordEnquiry, contactEnquiry]);
 export type Enquiry = z.infer<typeof enquirySchema>;
 export type EnquiryKind = Enquiry["kind"];
 

@@ -45,7 +45,7 @@ export function ShopSection() {
         </div>
 
         <div className="mt-20 md:mt-32">
-          <FindYourShine />
+          <FindYourShine initial="cotton-candy" />
         </div>
       </div>
     </section>

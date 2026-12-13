@@ -10,6 +10,7 @@ export const chapters = [
     number: "01",
     title: "The Dancer",
     kicker: "Rhythm, discipline, expression",
+    teaser: "It began with Bharatanatyam — years of classical training in rhythm and expression.",
     body: "Long before the hoops, there was Bharatanatyam. Years of classical training taught Ryana to listen to rhythm with her whole body — the precision of footwork, the storytelling in a glance, the discipline of practice. That foundation still lives in every move she makes.",
     image: img("ryana/portraits/ryana-studio-portrait", "Portrait of Ryana"),
     caption: "Ryana Singh",
@@ -20,6 +21,7 @@ export const chapters = [
     number: "02",
     title: "The Hooper",
     kicker: "Circles, momentum, play",
+    teaser: "Then came the hoop, and a new language of spins, isolations and flow.",
     body: "Then came the hoop — and a new way to move. Rooftops at sunset, studios, stages and festival grounds: Ryana turned the simple circle into a performance language of spins, isolations and flow.",
     video: videos.goldenHour,
     caption: "Golden hour flow",
@@ -29,6 +31,7 @@ export const chapters = [
     number: "03",
     title: "The Creator",
     kicker: "Colour, light, individuality",
+    teaser: "Years on stage became Ryflo — holographic tapes picked by a hooper's eye.",
     body: "After years of expressing herself through movement, Ryana wanted to help others make their hoops as unique as their own flow. Ryflo was born — holographic tapes chosen by a hooper's eye, made to catch the light mid-spin.",
     image: img("products/tapes/collection-stack-market", "Ryana holding a stack of colourful Ryflo tapes outdoors"),
     caption: "The first Ryflo collection",
@@ -61,7 +64,7 @@ export const milestones = [
   { label: "College", text: "President of her college dance society, leading a team across inter-college circuits." },
   { label: "On stage", text: "Performs hoop flow at events, festivals and flow-art gatherings." },
   { label: "Teaching", text: "Teaches young hoopers in studio groups and live online sessions." },
-  { label: "Record", text: "India Book of Records holder — maximum hula hoop knee spins on one leg in one minute." },
+  { label: "Record", text: "Became an India Book of Records holder in the 2026 edition." },
   { label: "Ryflo", text: "Founded Ryflo to bring performance-ready shine to every hooper's hoop." },
 ];
 

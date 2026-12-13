@@ -118,7 +118,7 @@ export function Story() {
                       The <em>{c.title.replace("The ", "")}</em>
                     </h3>
                     <p className="mt-3 font-serif text-xl italic text-wine/70">{c.kicker}</p>
-                    <p className="mt-6 text-[1.05rem] leading-relaxed text-wine/80">{c.body}</p>
+                    <p className="mt-6 text-[1.05rem] leading-relaxed text-wine/80">{c.teaser}</p>
                   </Reveal>
                 </div>
               </article>

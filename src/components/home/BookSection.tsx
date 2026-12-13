@@ -55,7 +55,7 @@ export function BookSection() {
             </CircularText>
           </div>
           <ul className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none]">
-            {performanceReel.map((v, i) => (
+            {performanceReel.filter((v) => v !== videos.flowArt && v !== videos.goldenHour).map((v, i) => (
               <li
                 key={v.src}
                 className="relative aspect-[9/16] w-[62vw] shrink-0 snap-center overflow-hidden rounded-[999px_999px_2rem_2rem] sm:w-[36vw] md:w-[23%]"

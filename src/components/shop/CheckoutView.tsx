@@ -1,5 +1,6 @@
 "use client";
 
+import { FormField, errorProps } from "@/components/forms/FormField";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -122,10 +123,7 @@ export function CheckoutView() {
             const id = `${uid}-${f.name}`;
             const err = errors[f.name];
             return (
-              <div key={f.name} className={"half" in f && f.half ? "" : "sm:col-span-2"}>
-                <label htmlFor={id} className="eyebrow block text-[0.66rem] text-wine/70">
-                  {f.label}
-                </label>
+              <FormField key={f.name} id={id} label={f.label} error={err} wide={!("half" in f && f.half)}>
                 <input
                   id={id}
                   name={f.name}
@@ -133,16 +131,10 @@ export function CheckoutView() {
                   inputMode={"inputMode" in f ? f.inputMode : undefined}
                   autoComplete={f.autoComplete}
                   required={!("optional" in f)}
-                  aria-invalid={err ? true : undefined}
-                  aria-describedby={err ? `${id}-err` : undefined}
+                  {...errorProps(id, err)}
                   className="field"
                 />
-                {err && (
-                  <p id={`${id}-err`} className="mt-1.5 text-sm text-[#c0264a]">
-                    {err}
-                  </p>
-                )}
-              </div>
+              </FormField>
             );
           })}
         </div>

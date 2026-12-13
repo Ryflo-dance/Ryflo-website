@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { FilterTabs } from "@/components/ui/FilterTabs";
 import { gallery, galleryFilters, type GalleryItem } from "@/content/gallery";
 import { cn } from "@/lib/format";
 
@@ -75,27 +76,7 @@ export function Gallery() {
 
   return (
     <>
-      <div role="tablist" aria-label="Filter gallery" className="flex flex-wrap gap-2">
-        <LayoutGroup>
-          {galleryFilters.map((f) => (
-            <button
-              key={f.id}
-              role="tab"
-              aria-selected={filter === f.id}
-              onClick={() => setFilter(f.id)}
-              className={cn(
-                "relative rounded-full px-5 py-2.5 text-sm font-semibold transition",
-                filter === f.id ? "text-blush" : "text-wine hover:bg-wine/5",
-              )}
-            >
-              {filter === f.id && (
-                <motion.span layoutId="gallery-filter" className="absolute inset-0 rounded-full bg-wine" transition={{ type: "spring", stiffness: 400, damping: 32 }} />
-              )}
-              <span className="relative">{f.label}</span>
-            </button>
-          ))}
-        </LayoutGroup>
-      </div>
+      <FilterTabs id="gallery" label="Filter gallery" options={galleryFilters} value={filter} onChange={setFilter} />
 
       <motion.ul layout={!reduce} className="mt-12 columns-2 gap-4 md:columns-3 md:gap-6 xl:columns-4">
         <AnimatePresence mode="popLayout">

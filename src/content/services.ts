@@ -15,7 +15,7 @@ export const classOfferings = [
   {
     id: "intermediate",
     title: "Intermediate & Advanced",
-    blurb: "Multi-hoop, off-body tricks, transitions and flow combos — layered with musicality from classical dance.",
+    blurb: "Multi-hoop, off-body tricks, transitions and flow combos, built into routines you can perform.",
     for: "Hoopers with the basics",
     image: img("ryana/hooping/student-flow-5", "Student spinning three hoops at once"),
   },
@@ -62,4 +62,19 @@ export const studentGallery = [
   img("ryana/hooping/student-flow-6", "Student framed by hoops"),
   img("ryana/hooping/student-flow-9", "Student spinning hoops on arm and waist"),
   img("ryana/teaching/ryana-with-students", "Ryana with her young students"),
+];
+
+/** Record with Ryana — who an attempt enquiry can be for. */
+export const recordAttempters = ["Myself", "My child", "A student or team", "A school or organisation"] as const;
+
+/**
+ * Record-day photographs from the supplied folder.
+ * TODO(Ryana): confirm these hoopers trained with you before saying so on the page,
+ * and that their families are happy for the photos to appear here.
+ */
+export const recordGallery = [
+  img("ryana/record/record-day-1", "A young hooper with her India Book of Records certificate, medal and the 2026 edition"),
+  img("ryana/record/record-day-2", "A young hooper smiling with her India Book of Records medal and certificate"),
+  img("ryana/record/record-day-3", "A young hooper holding the India Book of Records 2026 edition and her certificate"),
+  img("ryana/record/record-day-hug", "Ryana with a young hooper and a record certificate"),
 ];

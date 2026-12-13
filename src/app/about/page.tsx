@@ -3,7 +3,6 @@ import Image from "next/image";
 import { archive, chapters, milestones, record } from "@/content/story";
 import { img, videos } from "@/content/media";
 import { RecordShowcase } from "@/components/home/RecordShowcase";
-import { FinalCTA } from "@/components/home/FinalCTA";
 import { Hoop } from "@/components/ui/Hoop";
 import { CircularText } from "@/components/ui/CircularText";
 import { Ribbon } from "@/components/ui/Ribbon";
@@ -33,15 +32,15 @@ export default function AboutPage() {
               <p className="eyebrow text-rose">Meet Ryana</p>
             </Reveal>
             <h1 className="display mt-5 text-[clamp(3rem,7vw,6.8rem)]">
-              <StaggerWords text="Before there was Ryflo," />
+              <StaggerWords text="The story of" />
               <br />
               <em>
-                <StaggerWords text="there was Ryana." delay={0.25} />
+                <StaggerWords text="Ryana Singh." delay={0.2} />
               </em>
             </h1>
             <Reveal delay={0.3}>
               <p className="mt-7 max-w-xl text-lg text-wine/80">
-                An artist, a dancer, a hooper, and someone who believes that movement is its own kind of magic.
+                Classical dancer, hula hoop performer, teacher, India Book of Records holder — and the founder of Ryflo.
               </p>
             </Reveal>
           </div>
@@ -92,20 +91,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* pull quote */}
-      <section className="relative overflow-hidden bg-wine py-24 text-blush md:py-32">
-        <div aria-hidden className="absolute -right-32 top-1/2 w-[520px] -translate-y-1/2 opacity-30">
-          <Hoop thickness={3} speed={18} seams={false} />
-        </div>
-        <Reveal className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <p className="display text-[clamp(2.2rem,5.5vw,4.6rem)] italic">
-            &ldquo;After spending years expressing myself through movement, I wanted to help others make their hoops as
-            unique as their own flow.&rdquo;
-          </p>
-          <p className="eyebrow mt-8 text-blush/60">Ryana, founder of Ryflo</p>
-        </Reveal>
-      </section>
-
       {/* milestones */}
       <section className="bg-cream py-24 md:py-32" aria-labelledby="milestones-title">
         <div className="mx-auto grid max-w-[1440px] gap-16 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-10">
@@ -130,7 +115,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <RecordShowcase showCta={false} />
+      <RecordShowcase />
 
       {/* archive scrapbook */}
       <section className="bg-ivory py-24 md:py-32" aria-labelledby="archive-title">
@@ -161,7 +146,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <FinalCTA />
     </>
   );
 }
