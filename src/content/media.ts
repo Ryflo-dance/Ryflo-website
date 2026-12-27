@@ -19,7 +19,6 @@ export function video(name: string, title: string, orientation: Video["orientati
 }
 
 export const videos = {
-  heroLoop: video("hero-loop", "Ryana hooping on a rooftop at sunset"),
   rooftop: video("rooftop-flow", "Rooftop flow at sunset"),
   goldenHour: video("golden-hour-flow", "Golden hour flow"),
   studio: video("studio-flow", "Double hoops in the studio"),

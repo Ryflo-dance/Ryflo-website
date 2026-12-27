@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import { nav } from "@/content/site";
+import { nav, site } from "@/content/site";
 import { useCart } from "@/lib/cart";
 import { cn } from "@/lib/format";
 import { Logo } from "@/components/ui/Logo";
@@ -110,8 +110,8 @@ export function Header() {
               </AnimatePresence>
             </Link>
             <span className="hidden sm:block">
-              <ButtonLink href="/performances#book" size="sm">
-                Book Ryana
+              <ButtonLink href={site.callUrl} size="sm">
+                Book a session
               </ButtonLink>
             </span>
             <button
@@ -169,7 +169,9 @@ export function Header() {
                 ))}
               </ul>
               <div className="mt-10 flex flex-wrap gap-3">
-                <ButtonLink href="/performances#book">Book Ryana</ButtonLink>
+                <ButtonLink href={site.callUrl}>
+                  Book a session
+                </ButtonLink>
                 <ButtonLink href="/shop" variant="outline">
                   Shop the Flow
                 </ButtonLink>

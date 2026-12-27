@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { site, whatsappLink } from "@/content/site";
+import { ReachUs } from "@/components/ui/ReachUs";
+import { whatsappLink } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with Ryflo and Ryana — product questions, classes, performances and collaborations.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Contact & Bookings",
+  description:
+    "Email Ryflo or book a session with Ryana Singh. Ask about orders, hula hoop and dance classes, performances or collaborations.",
+  path: "/contact",
+  card: "contact",
+});
 
 const shortcuts = [
   { href: "/classes#enquire", label: "Class enquiries" },
@@ -23,8 +27,15 @@ export default function ContactPage() {
     <>
       <PageHeader eyebrow="Contact" title="Say hello," accent="let's flow." intro="Questions about an order, a collaboration idea, or just want to talk hoops? We'd love to hear from you." />
       <section className="bg-ivory py-24 md:py-32">
-        <div className="mx-auto grid max-w-[1440px] gap-16 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-10">
-          <aside className="space-y-10">
+        <div className="mx-auto grid max-w-[1440px] items-start gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+          <div id="call" className="scroll-mt-28 rounded-[2.5rem] bg-blush p-7 sm:p-10 md:p-12">
+            <h2 className="display text-[clamp(2.2rem,4.5vw,3.6rem)]">
+              Talk <em>to us.</em>
+            </h2>
+            <p className="mt-4 text-lg text-wine/75">Pick a time with Ryana, or send a mail whenever you like.</p>
+            <ReachUs subject="Hello Ryflo" className="mt-8" />
+          </div>
+          <div className="space-y-10">
             <div>
               <p className="eyebrow text-rose">Looking for something specific?</p>
               <ul className="mt-5 divide-y divide-wine/15 border-y border-wine/15">
@@ -38,23 +49,15 @@ export default function ContactPage() {
                 ))}
               </ul>
             </div>
-            {(site.contact.email || wa) && (
+            {wa && (
               <div className="space-y-3">
                 <p className="eyebrow text-rose">Direct</p>
-                {site.contact.email && (
-                  <a href={`mailto:${site.contact.email}`} className="flex items-center gap-2 text-lg underline-offset-4 hover:underline">
-                    <Mail className="h-5 w-5" /> {site.contact.email}
-                  </a>
-                )}
-                {wa && (
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-lg underline-offset-4 hover:underline">
-                    <MessageCircle className="h-5 w-5" /> WhatsApp
-                  </a>
-                )}
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-lg underline-offset-4 hover:underline">
+                  <MessageCircle className="h-5 w-5" /> WhatsApp
+                </a>
               </div>
             )}
-          </aside>
-          <EnquiryForm kind="contact" />
+          </div>
         </div>
       </section>
     </>

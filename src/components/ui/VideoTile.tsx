@@ -1,13 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useReducedMotion } from "motion/react";
 import type { Video } from "@/content/media";
 import { cn } from "@/lib/format";
 
+const TOUCH = "(hover: none)";
+const subscribeTouch = (cb: () => void) => {
+  const m = window.matchMedia(TOUCH);
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+
 /**
  * Muted looping video that loads lazily and only plays while on screen
- * (never auto-plays for reduced-motion users). `mode="hover"` plays on hover/focus instead.
+ * (never auto-plays for reduced-motion users). `mode="hover"` plays on hover/focus instead,
+ * except on touch screens, where there is no hover and it plays while on screen.
  */
 export function VideoTile({
   video,
@@ -25,7 +33,8 @@ export function VideoTile({
   const reduce = useReducedMotion();
   const [loaded, setLoaded] = useState(!!priority);
 
-  const shouldAutoplay = mode === "inview" && !reduce;
+  const touch = useSyncExternalStore(subscribeTouch, () => window.matchMedia(TOUCH).matches, () => false);
+  const shouldAutoplay = (mode === "inview" || touch) && !reduce;
 
   useEffect(() => {
     const v = ref.current;
@@ -54,7 +63,7 @@ export function VideoTile({
     requestAnimationFrame(() => ref.current?.play().catch(() => {}));
   };
   const hover =
-    mode === "hover" && !reduce
+    mode === "hover" && !touch && !reduce
       ? { onMouseEnter: play, onMouseLeave: () => ref.current?.pause(), onFocus: play, onBlur: () => ref.current?.pause() }
       : {};
 

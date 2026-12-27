@@ -51,7 +51,8 @@ export function ProductCard({ product, className, sizes = "(min-width: 1024px) 2
           <p className="mt-2 font-semibold">{formatINR(product.price)}</p>
         </div>
       </Link>
-      {canBuy && (
+      {/* products with a colour choice are added from their own page */}
+      {canBuy && !product.options && (
         <button
           type="button"
           onClick={() => add(product.slug)}

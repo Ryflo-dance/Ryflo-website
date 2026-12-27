@@ -56,7 +56,7 @@ export function LearnSection() {
 
         <div className="order-1 lg:order-2">
           <Reveal>
-            <p className="eyebrow text-rose">Learn to hoop with Ryana</p>
+            <p className="eyebrow text-rose">Hooping & semi-classical dance</p>
           </Reveal>
           <h2 id="learn-title" className="display mt-5 text-[clamp(2.6rem,6vw,5.2rem)]">
             <StaggerWords text="Your flow" />
@@ -65,8 +65,7 @@ export function LearnSection() {
           </h2>
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-lg text-lg text-wine/75">
-              Whether you&apos;re picking up a hoop for the first time or finding your next move, discover the joy of
-              hooping with Ryana.
+              Pick up a hoop, learn semi-classical dance, or do both. Ryana teaches beginners and advanced students in each.
             </p>
           </Reveal>
 
@@ -75,7 +74,7 @@ export function LearnSection() {
             {classOfferings.map((c, i) => (
               <li key={c.id} className="border-b border-wine/15">
                 <a
-                  href={`/classes?type=${c.id}#enquire`}
+                  href="/classes#enquire"
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   className="group flex items-center gap-4 py-4"

@@ -28,6 +28,7 @@ export function priceCart(lines: CheckoutRequest["lines"]) {
   const items = lines.map((l) => {
     const p = getProduct(l.slug);
     if (!p || !purchasable(p) || p.price === null) throw new Error(`Unavailable product: ${l.slug}`);
+    if (p.options?.some((o) => !o.values.includes(l.option ?? ""))) throw new Error(`Missing option for: ${l.slug}`);
     return { slug: p.slug, name: p.name, option: l.option, qty: l.qty, unit: p.price, total: p.price * l.qty };
   });
   const subtotal = items.reduce((n, i) => n + i.total, 0);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { ReachUs } from "@/components/ui/ReachUs";
 import { performanceReel } from "@/content/services";
 import { videos } from "@/content/media";
 import { VideoTile } from "@/components/ui/VideoTile";
@@ -11,24 +12,26 @@ import { Star } from "@/components/ui/Sparkles";
 import { RecordStrip } from "@/components/home/RecordStrip";
 import { cn } from "@/lib/format";
 
-export const metadata: Metadata = {
-  title: "Book Ryana — Hula Hoop Performances",
+export const metadata: Metadata = pageMeta({
+  title: "Book a Hula Hoop Performer",
   description:
-    "Book Ryana Singh, India Book of Records holder, for live hula hoop performances at private, corporate and cultural events, workshops and collaborations.",
-};
+    "Book Ryana Singh, India Book of Records holder, for a live hula hoop show at your private, corporate or cultural event.",
+  path: "/performances",
+  card: "performances",
+});
 
 export default function PerformancesPage() {
   return (
     <>
       <PageHeader
         eyebrow="Performances & bookings"
-        title="Your event,"
-        accent="in full spin."
+        title="A live hoop show"
+        accent="for your event."
         intro="Live hoop sets for stages, private and corporate events, and cultural celebrations."
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="#book" size="lg">
-            Book Ryana
+            Book for your event
           </ButtonLink>
         </div>
       </PageHeader>
@@ -78,17 +81,12 @@ export default function PerformancesPage() {
       <RecordStrip />
 
       <section id="book" className="scroll-mt-20 bg-ivory py-24 md:py-32" aria-labelledby="book-title">
-        <div className="mx-auto grid max-w-[1440px] gap-14 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-10">
-          <div>
-            <p className="eyebrow text-rose">Booking enquiry</p>
-            <h2 id="book-title" className="display mt-5 text-[clamp(2.6rem,6vw,5rem)]">
-              Book <em>Ryana.</em>
-            </h2>
-            <p className="mt-6 max-w-md text-lg text-wine/75">
-              Share a few details about your event and Ryana will get back to you about availability, format and fees.
-            </p>
-          </div>
-          <EnquiryForm kind="booking" queryDefaults={{ event: "eventType" }} />
+        <div className="mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6">
+          <h2 id="book-title" className="display text-[clamp(2.6rem,6vw,5rem)]">
+            Book <em>your event.</em>
+          </h2>
+          <p className="mt-6 max-w-lg text-lg text-wine/75">Tell us the event, the date and the city.</p>
+          <ReachUs subject="Performance booking" className="mt-9 justify-center" />
         </div>
       </section>
     </>

@@ -7,17 +7,19 @@ export const site = {
   tagline: "Find Your Flow",
   founder: "Ryana Singh",
   description:
-    "Ryflo is the hooping world of Ryana Singh — India Book of Records holder, hula hoop performer and teacher. Shop holographic hoop tapes, learn to hoop, or book Ryana for your event.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ryflo.in",
+    "Shop holographic hula hoop tapes and taped hoops, learn hooping or semi-classical dance, or book India Book of Records holder Ryana Singh for your event.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ryfloo.com",
   contact: {
-    email: null as string | null, // e.g. "hello@ryflo.in"
+    email: "hello.ryflo@gmail.com",
     whatsapp: null as string | null, // international format without +, e.g. "919999999999"
     instagram: null as string | null, // e.g. "https://instagram.com/ryflo"
     city: null as string | null,
   },
+  /** Ryana's Calendly booking page (one-on-one hoop and dance sessions). */
+  callUrl: "https://calendly.com/ryanasingh333/30min",
   shipping: {
     // Shown on product pages. Replace with the real policy once confirmed.
-    note: "Shipping across India. Delivery timelines and charges are confirmed at checkout.",
+    note: "Shipping across India. Delivery timelines and charges are confirmed by email.",
   },
 };
 
@@ -31,6 +33,11 @@ export const nav = [
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ] as const;
+
+/** A link that opens a new email to Ryflo. */
+export function mailto(subject: string, body?: string) {
+  return `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ""}`;
+}
 
 export function whatsappLink(message: string) {
   if (!site.contact.whatsapp) return null;

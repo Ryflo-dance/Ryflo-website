@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionStyle } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { videos } from "@/content/media";
 import { Hoop } from "@/components/ui/Hoop";
@@ -38,7 +38,7 @@ export function Hero() {
     return () => window.removeEventListener("pointermove", onMove);
   }, [mx, my, reduce]);
 
-  // scroll: the stage drifts and the hoop keeps turning as you leave the hero
+  // scroll: on wide screens the stage and copy drift apart (stacked layouts stay put, or they'd overlap), and the hoop keeps turning as you leave the hero
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const stageY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
   const hoopRotate = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
@@ -57,7 +57,7 @@ export function Hero() {
 
       <div className="relative mx-auto grid min-h-[calc(100svh-6rem)] max-w-[1440px] items-center gap-6 px-4 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-4 lg:px-10">
         {/* copy */}
-        <motion.div style={{ y: textY }} className="relative z-10 order-2 lg:order-1">
+        <motion.div style={{ "--drift": textY } as MotionStyle} className="relative z-10 order-2 lg:order-1 lg:translate-y-[var(--drift)]">
           <motion.p
             className="eyebrow flex items-center gap-3 text-wine/70"
             initial={reduce ? false : { opacity: 0, y: 10 }}
@@ -70,9 +70,9 @@ export function Hero() {
             <StaggerWords text="Life's better" delay={0.25} play={go} />
             <br />
             <span className="sm:whitespace-nowrap">
-              <StaggerWords text="in a" delay={0.45} play={go} />{" "}
+              <StaggerWords text="inside the" delay={0.45} play={go} />{" "}
               <em className="holo-text pr-2">
-                <StaggerWords text="little spin." delay={0.6} play={go} />
+                <StaggerWords text="hoop." delay={0.6} play={go} />
               </em>
             </span>
           </h1>
@@ -100,7 +100,7 @@ export function Hero() {
         </motion.div>
 
         {/* stage: Ryana performing inside the page */}
-        <motion.div style={{ y: stageY }} className="relative order-1 mx-auto w-full max-w-[640px] lg:order-2">
+        <motion.div style={{ "--drift": stageY } as MotionStyle} className="relative order-1 mx-auto w-full max-w-[640px] lg:order-2 lg:translate-y-[var(--drift)]">
           <div className="relative mx-auto aspect-square w-[88%] sm:w-[78%] lg:w-[92%]">
             {/* back half of the big hoop (behind Ryana) */}
             <motion.div style={{ ...far, rotate: hoopRotate }} className="absolute inset-[-12%] -z-0">
@@ -113,7 +113,7 @@ export function Hero() {
               animate={go ? { clipPath: "circle(50% at 50% 50%)" } : undefined}
               transition={{ duration: 1.5, ease: [0.7, 0, 0.2, 1], delay: 0.1 }}
             >
-              <VideoTile video={videos.heroLoop} priority className="scale-[1.02]" />
+              <VideoTile video={videos.goldenHour} priority className="scale-[1.02]" />
               <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_30%,transparent_55%,rgba(88,11,29,0.25))]" />
             </motion.div>
 

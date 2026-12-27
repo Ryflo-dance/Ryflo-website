@@ -36,7 +36,7 @@ export const searchIndex: SearchEntry[] = [
   },
   {
     title: "Classes & workshops",
-    description: "Beginner and advanced hooping, private sessions and group workshops — in person or online.",
+    description: "Beginner and advanced classes in hooping and semi-classical dance, private sessions and group workshops — in person or online.",
     href: "/classes",
     group: "Classes",
     keywords: ["classes", "class", "learn", "lessons", "teach", "training", "coaching", "online", "kids", "beginner", "workshop"],
@@ -44,9 +44,9 @@ export const searchIndex: SearchEntry[] = [
   ...classOfferings.map<SearchEntry>((c) => ({
     title: c.title,
     description: c.blurb,
-    href: `/classes?type=${c.id}#enquire`,
+    href: "/classes#enquire",
     group: "Classes",
-    keywords: ["class", "classes", "learn", c.id, c.for],
+    keywords: ["class", "classes", "learn", c.group === "semi-classical" ? "classical dance bharatanatyam" : "hula hoop", c.for],
   })),
   {
     title: "Book Ryana for an event",
@@ -57,7 +57,7 @@ export const searchIndex: SearchEntry[] = [
   },
   {
     title: "Shop all tapes",
-    description: "Holographic hoop tapes and custom hoops.",
+    description: "Holographic hoop tapes and taped hula hoops.",
     href: "/shop",
     group: "Shop",
     keywords: ["shop", "buy", "tape", "tapes", "hoop", "hoops", "holographic", "price", "order"],
@@ -77,6 +77,13 @@ export const searchIndex: SearchEntry[] = [
     keywords: ["gallery", "photos", "pictures", "videos", "archive", "performances"],
   },
   {
+    title: "Semi-classical dance gallery",
+    description: "Photos and videos of Ryana's semi-classical dance.",
+    href: "/gallery/semi-classical",
+    group: "Pages",
+    keywords: ["gallery", "photos", "semi", "classical", "dance", "bharatanatyam"],
+  },
+  {
     title: "Contact",
     description: "Questions about an order, a collaboration, or anything else.",
     href: "/contact",
@@ -84,8 +91,15 @@ export const searchIndex: SearchEntry[] = [
     keywords: ["contact", "email", "whatsapp", "message", "help", "question", "collaboration", "order"],
   },
   {
+    title: "Book a session with Ryana",
+    description: "See when Ryana is free and pick a time.",
+    href: "/contact#call",
+    group: "Pages",
+    keywords: ["session", "private", "call", "calendly", "book", "booking", "schedule", "talk", "meeting", "appointment"],
+  },
+  {
     title: "Your cart",
-    description: "Review your tapes and check out.",
+    description: "Review your tapes and email your order.",
     href: "/cart",
     group: "Shop",
     keywords: ["cart", "basket", "checkout", "payment", "shipping"],

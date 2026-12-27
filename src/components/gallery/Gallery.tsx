@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { FilterTabs } from "@/components/ui/FilterTabs";
-import { gallery, galleryFilters, type GalleryItem } from "@/content/gallery";
+import { gallery, galleryFilters, type GalleryCategory, type GalleryItem } from "@/content/gallery";
 import { cn } from "@/lib/format";
 
 function Thumb({ item }: { item: GalleryItem }) {
@@ -41,11 +41,12 @@ const shapeClass = (item: GalleryItem) => {
   return "aspect-[4/3] rounded-[2rem]";
 };
 
-export function Gallery() {
-  const [filter, setFilter] = useState<(typeof galleryFilters)[number]["id"]>("all");
+/** Photo and video wall with category pills and a full-screen viewer. */
+export function Gallery({ initial = "all" }: { initial?: GalleryCategory | "all" }) {
+  const [filter, setFilter] = useState(initial);
   const [open, setOpen] = useState<number | null>(null);
   const reduce = useReducedMotion();
-  const items = useMemo(() => (filter === "all" ? gallery : gallery.filter((g) => g.category === filter)), [filter]);
+  const items = useMemo(() => gallery.filter((g) => (filter === "all" ? g.category !== "dance" : g.category === filter)), [filter]);
   const lastFocus = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 

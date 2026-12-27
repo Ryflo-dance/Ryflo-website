@@ -8,6 +8,7 @@ import { useId, useState } from "react";
 import { Loader2, Lock } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { customerSchema } from "@/lib/checkout";
+import { imagesFor } from "@/content/products";
 import { formatINR } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
 import { EmptyCart } from "./CartView";
@@ -177,10 +178,13 @@ export function CheckoutView() {
           {lines.map((l) => (
             <li key={l.slug + (l.option ?? "")} className="flex items-center gap-4">
               <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full">
-                <Image src={l.product.images[0].src} alt="" width={l.product.images[0].width} height={l.product.images[0].height} sizes="56px" className="h-full w-full object-cover" />
+                <Image src={imagesFor(l.product, l.option)[0].src} alt="" width={imagesFor(l.product, l.option)[0].width} height={imagesFor(l.product, l.option)[0].height} sizes="56px" className="h-full w-full object-cover" />
                 <span className="absolute -right-0.5 -top-0.5 grid h-5 w-5 place-items-center rounded-full bg-wine text-[0.65rem] font-bold text-blush">{l.qty}</span>
               </span>
-              <span className="flex-1">{l.product.name}</span>
+              <span className="flex-1">
+                {l.product.name}
+                {l.option && <span className="block text-sm text-wine/60">{l.option}</span>}
+              </span>
               <span className="font-semibold">{formatINR((l.product.price ?? 0) * l.qty)}</span>
             </li>
           ))}

@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { ReachUs } from "@/components/ui/ReachUs";
 import { RecordStrip } from "@/components/home/RecordStrip";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { recordGallery } from "@/content/services";
-import { record } from "@/content/story";
 import { cn } from "@/lib/format";
-import { Hoop } from "@/components/ui/Hoop";
 import { VideoTile } from "@/components/ui/VideoTile";
 import { videos } from "@/content/media";
 
-const hero = record.images.hero;
-
-export const metadata: Metadata = {
-  title: "Record with Ryana",
+export const metadata: Metadata = pageMeta({
+  title: "Hula Hoop Record Attempts",
   description:
-    "Dreaming of a hula hoop record? Reach out to India Book of Records holder Ryana Singh about record attempts for yourself, your child or your group.",
-};
+    "Dreaming of a hula hoop record? India Book of Records holder Ryana Singh can help you, your child or your group go after one.",
+  path: "/record-with-ryana",
+  card: "records",
+});
 
 
 export default function RecordWithRyanaPage() {
@@ -75,37 +74,13 @@ export default function RecordWithRyanaPage() {
         </div>
       </section>
 
-      <section id="enquire" className="relative scroll-mt-20 overflow-hidden bg-cream py-24 md:py-32" aria-labelledby="enquire-title">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10">
-          <div>
-            <Reveal>
-              <p className="eyebrow text-rose">Record enquiry</p>
-              <h2 id="enquire-title" className="display mt-5 text-[clamp(2.6rem,5.5vw,4.6rem)]">
-                Tell Ryana <em>the dream.</em>
-              </h2>
-              <p className="mt-6 max-w-md text-lg text-wine/75">
-                No idea what record yet? That&apos;s fine — share a few details and Ryana will get back to you personally.
-              </p>
-            </Reveal>
-            <div className="relative mx-auto mt-14 hidden w-[78%] max-w-[380px] lg:block">
-              <div aria-hidden className="absolute inset-[-9%]">
-                <Hoop thickness={2.4} speed={16} seams={false} />
-              </div>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2.5rem] shadow-[0_40px_80px_-40px_rgba(88,11,29,0.55)]">
-                <Image
-                  src={hero.src}
-                  alt={hero.alt}
-                  width={hero.width}
-                  height={hero.height}
-                  sizes="380px"
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-            </div>
-          </div>
-          <div className="rounded-[2.5rem] bg-ivory p-6 shadow-[0_40px_100px_-50px_rgba(88,11,29,0.45)] ring-1 ring-wine/5 sm:p-10 md:p-12">
-            <EnquiryForm kind="record" />
-          </div>
+      <section id="enquire" className="scroll-mt-20 bg-cream py-24 md:py-32" aria-labelledby="enquire-title">
+        <div className="mx-auto flex max-w-3xl flex-col items-center px-4 text-center sm:px-6">
+          <h2 id="enquire-title" className="display text-[clamp(2.6rem,6vw,5rem)]">
+            Tell Ryana <em>the dream.</em>
+          </h2>
+          <p className="mt-6 max-w-lg text-lg text-wine/75">No record in mind yet? That&apos;s fine, start with a hello.</p>
+          <ReachUs subject="Record attempt" className="mt-9 justify-center" />
         </div>
       </section>
     </>

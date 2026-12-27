@@ -1,4 +1,4 @@
-import { img, videos } from "./media";
+import { img } from "./media";
 
 /**
  * Brand storytelling. Chapter copy is PROPOSED and should be reviewed by Ryana.
@@ -9,31 +9,34 @@ export const chapters = [
     id: "dancer",
     number: "01",
     title: "The Dancer",
-    kicker: "Rhythm, discipline, expression",
-    teaser: "Dancing since the age of three, and training in Bharatanatyam from eleven.",
+    kicker: "Trained in Bharatanatyam",
+    teaser: "Dance came first. Ryana started at three and began formal Bharatanatyam training at eleven, and that classical grounding still shapes how she moves, with or without a hoop.",
+    facts: ["Dancing since the age of three", "Bharatanatyam training from eleven", "Led her college dance society as president"],
     body: "Ryana has been dancing since she was three — it has been part of her life for as long as she can remember. At eleven she began formal training in Bharatanatyam, falling deeper in love with the classical form and sharpening her sense of rhythm, movement and expression. A childhood passion slowly grew into a lifelong path of dance, dedication and self-expression.",
     image: img("ryana/dance/dance-mudra", "Ryana in a red dress holding a dance mudra by the river"),
-    caption: "Semi-classical dance",
+    aboutImage: img("ryana/dance/dance-portrait", "Close-up of Ryana mid-pose in a red dance costume"),
   },
   {
     id: "hooper",
     number: "02",
     title: "The Hooper",
-    kicker: "Circles, momentum, play",
-    teaser: "A hoop picked up for fun at six became a self-taught passion — and then a profession.",
+    kicker: "Self-taught, then a professional",
+    teaser: "She first picked up a hoop at six, just for fun, and taught herself trick after trick through her school years. After school she trained formally and made it her profession.",
+    facts: ["Hooping since the age of six", "191 knee spins in a minute: an India Book of Records title", "Performs at events and festivals, fire hoop included"],
     body: "At six, Ryana picked up a hula hoop just for fun. Through her school years she taught herself trick after trick — hours of practice, plenty of experimenting and more than a few YouTube tutorials. The hobby became a passion, and once school was done she chose to hoop professionally and began formal training in the art.",
-    video: videos.goldenHour,
-    caption: "Golden hour flow",
+    image: img("ryana/hooping/ryana-studio-hoops", "Ryana posing with hoops in the studio"),
+    aboutImage: img("ryana/portraits/ryana-two-hoops", "Ryana outdoors with one hoop raised and another at her knees"),
   },
   {
     id: "creator",
     number: "03",
     title: "The Creator",
-    kicker: "Colour, light, individuality",
-    teaser: "A love of tapes and colour became Ryflo — so every hoop can be as unique as its hooper.",
+    kicker: "Founder of Ryflo",
+    teaser: "Ryana has always believed a hoop should look like the person spinning it. So she started Ryflo, where you can pick a tape and wrap your own hoop, or order one already taped in your colour.",
+    facts: ["Seven holographic tape colours", "Hula hoops that arrive ready taped", "Every hoop in the colour you choose"],
     body: "Ryana has always loved playing with tapes, shades and colours, convinced that a hoop should reflect the person spinning it. That love became Ryflo: holographic tapes you can buy on their own or on a hula hoop customised just for you — so your hoop is as unique as your flow.",
-    image: img("products/tapes/rainbow-studio", "Ryflo holographic tape rolls photographed in the studio"),
-    caption: "The Ryflo collection",
+    image: img("ryana/portraits/ryana-taped-hoops", "Ryana laughing with a stack of taped hula hoops in every colour on her arm"),
+    aboutImage: img("ryana/portraits/ryana-hoop-fan", "Ryana holding a fan of colourful taped hula hoops"),
   },
 ] as const;
 
@@ -77,12 +80,12 @@ export const milestones = [
   {
     label: "Teaching",
     text: "Shares her craft with young hoopers and dancers, in the studio and in live online classes.",
-    image: img("ryana/teaching/ryana-teaching-laugh", "Ryana laughing as she teaches a young student"),
+    image: img("ryana/teaching/dance-students-1", "Two young dancers in matching dresses posing in the studio"),
   },
   {
     label: "Record",
     text: "Became an India Book of Records holder in the 2026 edition.",
-    image: img("ryana/portraits/ryana-medal-kiss", "Ryana kissing her India Book of Records medal"),
+    image: img("ryana/portraits/ryana-medal-portrait", "Ryana wearing her India Book of Records medal"),
   },
   {
     label: "Ryflo",
@@ -101,7 +104,6 @@ export const archive = [
   img("ryana/archive/archive-college", "College group photograph"),
   img("ryana/stage/award-umang-24", "An award moment on stage at UMANG '24"),
   img("ryana/stage/award-annual-day", "Ryana receiving a prize at a college annual day"),
-  img("ryana/archive/archive-dance-society-day", "A dance group photo outdoors"),
   img("ryana/stage/award-college-podium", "Ryana being honoured at a college podium"),
   img("ryana/archive/archive-dance-society-night", "A dance team together after an evening show"),
   img("ryana/stage/award-solo-dance", "Ryana receiving a certificate at a dance competition"),

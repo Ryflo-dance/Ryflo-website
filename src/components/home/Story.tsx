@@ -7,7 +7,7 @@ import { chapters } from "@/content/story";
 import { cn } from "@/lib/format";
 import { Hoop } from "@/components/ui/Hoop";
 import { CircleReveal, Reveal, StaggerWords } from "@/components/ui/Reveal";
-import { VideoTile } from "@/components/ui/VideoTile";
+import { Star } from "@/components/ui/Sparkles";
 import { ButtonLink } from "@/components/ui/Button";
 
 /** "A record holder, raising record makers." — three cinematic chapters joined by a ribbon. */
@@ -67,7 +67,7 @@ export function Story() {
           </h2>
           <Reveal delay={0.3}>
             <p className="mx-auto mt-7 max-w-xl text-balance text-lg text-wine/75">
-              Dancer, hooper and teacher — now her students are setting records too.
+              Ryana Singh is a trained dancer, a professional hula hooper and the founder of Ryflo. She holds an India Book of Records title, and her students are setting records too.
             </p>
           </Reveal>
         </header>
@@ -87,18 +87,14 @@ export function Story() {
                       i === 2 && "rounded-[2rem] rounded-br-[12rem]",
                     )}
                   >
-                    {"video" in c ? (
-                      <VideoTile video={c.video} />
-                    ) : (
-                      <Image
-                        src={c.image.src}
-                        alt={c.image.alt}
-                        width={c.image.width}
-                        height={c.image.height}
-                        sizes="(min-width: 768px) 42vw, 86vw"
-                        className="h-full w-full object-cover"
-                      />
-                    )}
+                    <Image
+                      src={c.image.src}
+                      alt={c.image.alt}
+                      width={c.image.width}
+                      height={c.image.height}
+                      sizes="(min-width: 768px) 42vw, 86vw"
+                      className="h-full w-full object-cover"
+                    />
                   </CircleReveal>
                   <span
                     aria-hidden
@@ -109,7 +105,6 @@ export function Story() {
                   >
                     {c.number}
                   </span>
-                  <p className="mt-4 text-center text-xs italic text-wine/55">{c.caption}</p>
                 </div>
                 <div className={cn("max-w-lg", flip ? "md:order-1 md:justify-self-end" : "")}>
                   <Reveal>
@@ -119,6 +114,14 @@ export function Story() {
                     </h3>
                     <p className="mt-3 font-serif text-xl italic text-wine/70">{c.kicker}</p>
                     <p className="mt-6 text-[1.05rem] leading-relaxed text-wine/80">{c.teaser}</p>
+                    <ul className="mt-6 space-y-2.5 border-t border-wine/15 pt-6">
+                      {c.facts.map((f) => (
+                        <li key={f} className="flex items-baseline gap-3 text-wine/85">
+                          <Star className="h-3 w-3 shrink-0 text-rose" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
                   </Reveal>
                 </div>
               </article>

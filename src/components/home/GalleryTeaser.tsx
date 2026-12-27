@@ -4,10 +4,10 @@ import { Reveal, StaggerWords, CircleReveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { VideoTile } from "@/components/ui/VideoTile";
 
-const a = img("ryana/record/record-day-hug", "Ryana with a young hooper and a record certificate");
-const b = img("ryana/portraits/ryana-medal-kiss", "Ryana kissing her India Book of Records medal");
+const a = img("ryana/dance/dance-sunrise-birds", "Ryana dancing in red at sunrise with birds in flight");
+const b = img("ryana/portraits/ryana-neon-hoops", "Ryana smiling through two neon taped hoops");
 const c = img("ryana/teaching/ryana-with-students", "Ryana with her young students");
-const d = img("ryana/hooping/student-flow-1", "A student balancing several hoops");
+const d = img("ryana/portraits/ryana-two-hoops", "Ryana outdoors with one hoop raised and another at her knees");
 
 function Pic({ i, sizes, className }: { i: typeof a; sizes: string; className?: string }) {
   return <Image src={i.src} alt={i.alt} width={i.width} height={i.height} sizes={sizes} className={className ?? "h-full w-full object-cover"} />;
@@ -34,7 +34,7 @@ export function GalleryTeaser() {
             <Pic i={a} sizes="(min-width:768px) 25vw, 50vw" />
           </CircleReveal>
           <CircleReveal delay={0.1} className="col-span-3 aspect-[3/4] overflow-hidden rounded-3xl md:col-span-3 md:row-span-6 md:mt-10 md:aspect-auto">
-            <VideoTile video={videos.online2} />
+            <VideoTile video={videos.teachingFestival} />
           </CircleReveal>
           <CircleReveal delay={0.15} className="col-span-3 aspect-square overflow-hidden rounded-full md:col-span-3 md:row-span-3 md:aspect-auto">
             <Pic i={b} sizes="(min-width:768px) 25vw, 50vw" className="h-full w-full object-cover object-top" />

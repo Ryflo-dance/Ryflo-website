@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
+import { jsonLdHtml, ogCard, siteJsonLd } from "@/lib/seo";
 import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -23,32 +24,14 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+/** Shared defaults. Each page sets its own title, text, link and picture with pageMeta(). */
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: "Ryflo — Find Your Flow | Holographic Hoop Tapes by Ryana Singh",
-    template: "%s · Ryflo",
-  },
+  title: { default: `${site.name} | ${site.tagline}`, template: `%s · ${site.name}` },
   description: site.description,
-  keywords: [
-    "hula hoop tape",
-    "holographic hoop tape",
-    "hula hoop India",
-    "hula hoop classes",
-    "hoop performer",
-    "Ryana Singh",
-    "India Book of Records",
-    "Ryflo",
-  ],
-  openGraph: {
-    type: "website",
-    siteName: "Ryflo",
-    title: "Ryflo — Find Your Flow",
-    description: site.description,
-    images: [{ url: "/assets/ryana/record/ryana-record-certificate.webp", width: 1800, height: 1286 }],
-    locale: "en_IN",
-  },
-  twitter: { card: "summary_large_image" },
+  applicationName: site.name,
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN", images: [ogCard("home")!] },
+  twitter: { card: "summary_large_image", images: [ogCard("home")!] },
 };
 
 export const viewport: Viewport = {
@@ -71,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(siteJsonLd)} />
         <CartProvider>
           <IntroLoader />
           <HoopCursor />

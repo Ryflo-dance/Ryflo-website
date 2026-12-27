@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { site } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 import { Hero } from "@/components/home/Hero";
 import { Story } from "@/components/home/Story";
 import { RecordStrip } from "@/components/home/RecordStrip";
@@ -5,8 +8,15 @@ import { ShopSection } from "@/components/home/ShopSection";
 import { LearnSection } from "@/components/home/LearnSection";
 import { BookSection } from "@/components/home/BookSection";
 import { GalleryTeaser } from "@/components/home/GalleryTeaser";
-import { FinalCTA } from "@/components/home/FinalCTA";
 import { Marquee } from "@/components/ui/Marquee";
+
+export const metadata: Metadata = pageMeta({
+  title: "Ryflo | Hula Hoop Tapes, Classes & Shows by Ryana Singh",
+  absoluteTitle: true,
+  description: site.description,
+  path: "/",
+  card: "home",
+});
 
 export default function Home() {
   return (
@@ -22,7 +32,6 @@ export default function Home() {
       <LearnSection />
       <BookSection />
       <GalleryTeaser />
-      <FinalCTA />
     </>
   );
 }

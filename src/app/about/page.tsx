@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
-import { archive, chapters, milestones, record } from "@/content/story";
-import { videos } from "@/content/media";
+import { archive, chapters, milestones } from "@/content/story";
+import { img, videos } from "@/content/media";
 import { RecordShowcase } from "@/components/home/RecordShowcase";
 import { Hoop } from "@/components/ui/Hoop";
 import { CircularText } from "@/components/ui/CircularText";
@@ -11,13 +12,15 @@ import { Sparkles, Star } from "@/components/ui/Sparkles";
 import { VideoTile } from "@/components/ui/VideoTile";
 import { cn } from "@/lib/format";
 
-export const metadata: Metadata = {
-  title: "Meet Ryana — My Story",
+export const metadata: Metadata = pageMeta({
+  title: "Meet Ryana Singh, Hula Hooper & Dancer",
   description:
-    "The story of Ryana Singh: Bharatanatyam-trained dancer, professional hula hoop performer, India Book of Records holder and founder of Ryflo.",
-};
+    "Ryana Singh is a Bharatanatyam-trained dancer, professional hula hoop performer, India Book of Records holder and the founder of Ryflo.",
+  path: "/about",
+  card: "about",
+});
 
-const portrait = record.images.portrait;
+const portrait = img("ryana/portraits/ryana-pink-hoop", "Ryana smiling through a pink taped hula hoop");
 
 export default function AboutPage() {
   return (
@@ -72,11 +75,7 @@ export default function AboutPage() {
                   i % 2 === 1 && "md:order-2",
                 )}
               >
-                {"video" in c ? (
-                  <VideoTile video={c.video} />
-                ) : (
-                  <Image src={c.image.src} alt={c.image.alt} width={c.image.width} height={c.image.height} sizes="(min-width:768px) 45vw, 92vw" className="h-full w-full object-cover" />
-                )}
+                <Image src={c.aboutImage.src} alt={c.aboutImage.alt} width={c.aboutImage.width} height={c.aboutImage.height} sizes="(min-width:768px) 45vw, 92vw" className="h-full w-full object-cover object-[50%_25%]" />
               </CircleReveal>
               <Reveal>
                 <p className="eyebrow text-rose">Chapter {c.number}</p>

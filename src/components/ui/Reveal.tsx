@@ -43,12 +43,18 @@ export function CircleReveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { clipPath: `circle(0% at ${origin})` }}
-      whileInView={{ clipPath: `circle(75% at ${origin})` }}
+      initial={reduce ? false : "hidden"}
+      whileInView="shown"
       viewport={{ once: true, margin: "-15% 0px" }}
-      transition={{ duration: 1.4, ease, delay }}
     >
-      {children}
+      {/* the mask sits on an inner layer: a fully clipped element may never count as "in view" */}
+      <motion.div
+        className="relative h-full w-full"
+        variants={{ hidden: { clipPath: `circle(0% at ${origin})` }, shown: { clipPath: `circle(100% at ${origin})` } }}
+        transition={{ duration: 1.4, ease, delay }}
+      >
+        {children}
+      </motion.div>
     </motion.div>
   );
 }
@@ -71,19 +77,23 @@ export function StaggerWords({
   return (
     <span className={className} aria-label={text}>
       {words.map((w, i) => (
-        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+        // the wrapper watches the viewport: the word itself starts fully clipped, so it may never count as "in view"
+        <motion.span
+          key={i}
+          aria-hidden
+          className="inline-block overflow-hidden pb-[0.24em] -mb-[0.16em] align-bottom"
+          initial={reduce ? false : "hidden"}
+          {...(play === undefined ? { whileInView: "shown", viewport: { once: true } } : { animate: play ? "shown" : undefined })}
+        >
           <motion.span
             className="inline-block"
-            initial={reduce ? false : { y: "110%", rotate: 6 }}
-            {...(play === undefined
-              ? { whileInView: { y: "0%", rotate: 0 }, viewport: { once: true } }
-              : { animate: play ? { y: "0%", rotate: 0 } : undefined })}
+            variants={{ hidden: { y: "130%", rotate: 6 }, shown: { y: "0%", rotate: 0 } }}
             transition={{ duration: 0.9, ease, delay: delay + i * 0.07 }}
           >
             {w}
-            {i < words.length - 1 ? " " : ""}
+            {i < words.length - 1 ? "\u00a0" : ""}
           </motion.span>
-        </span>
+        </motion.span>
       ))}
     </span>
   );

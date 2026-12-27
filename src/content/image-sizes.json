@@ -7,10 +7,6 @@
     1286,
     1800
   ],
-  "/assets/ryana/portraits/ryana-studio-portrait.webp": [
-    720,
-    720
-  ],
   "/assets/ryana/record/ryana-record-certificate.webp": [
     1800,
     1286
@@ -63,15 +59,7 @@
     1200,
     1800
   ],
-  "/assets/ryana/hooping/student-flow-4.webp": [
-    1200,
-    1800
-  ],
   "/assets/ryana/hooping/student-flow-5.webp": [
-    1200,
-    1800
-  ],
-  "/assets/ryana/hooping/student-flow-6.webp": [
     1200,
     1800
   ],
@@ -95,19 +83,11 @@
     1350,
     1800
   ],
-  "/assets/ryana/archive/archive-ceremony.webp": [
-    1350,
-    1800
-  ],
   "/assets/ryana/archive/archive-hoop-carnival.webp": [
     1350,
     1800
   ],
   "/assets/ryana/archive/archive-republic-day.webp": [
-    1350,
-    1800
-  ],
-  "/assets/ryana/archive/archive-dance-society.webp": [
     1350,
     1800
   ],
@@ -137,62 +117,6 @@
   ],
   "/assets/ryana/archive/archive-sports-day.webp": [
     1350,
-    1800
-  ],
-  "/assets/products/tapes/lilac-1.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/lilac-2.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/bubblegum-pink-1.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/bubblegum-pink-2.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/cotton-candy-1.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/kiwi-gold-1.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/kiwi-gold-2.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/rainbow-1.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/orange-pop-1.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/orange-pop-2.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/neon-lemon-1.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/neon-lemon-2.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/collection-stack-night.webp": [
-    1350,
-    1800
-  ],
-  "/assets/products/tapes/collection-stack-market.webp": [
-    1012,
     1800
   ],
   "/assets/ryana/dance/dance-sunrise-birds.webp": [
@@ -326,5 +250,129 @@
   "/assets/products/tapes/collection-studio.webp": [
     1800,
     1142
+  ],
+  "/assets/ryana/portraits/ryana-taped-hoops.webp": [
+    1200,
+    1800
+  ],
+  "/assets/ryana/portraits/ryana-hoop-fan.webp": [
+    1200,
+    1800
+  ],
+  "/assets/ryana/portraits/ryana-pink-hoop.webp": [
+    1200,
+    1800
+  ],
+  "/assets/ryana/portraits/ryana-two-hoops.webp": [
+    1200,
+    1800
+  ],
+  "/assets/ryana/portraits/ryana-neon-hoops.webp": [
+    1200,
+    1800
+  ],
+  "/assets/ryana/portraits/ryana-violet-hoop.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/hoops/taped-hoop-orange.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/hoops/taped-hoops-all.webp": [
+    1800,
+    1200
+  ],
+  "/assets/products/hoops/taped-hoops-close.webp": [
+    1800,
+    1200
+  ],
+  "/assets/products/hoops/taped-hoops-violet.webp": [
+    1800,
+    1200
+  ],
+  "/assets/ryana/dance/dance-semi-classical.webp": [
+    1200,
+    1800
+  ],
+  "/assets/ryana/dance/dance-portrait.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/tapes/lilac-rolls.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/tapes/bubblegum-pink-rolls.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/tapes/cotton-candy-rolls.webp": [
+    1200,
+    1674
+  ],
+  "/assets/products/tapes/kiwi-gold-rolls.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/tapes/rainbow-rolls.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/tapes/orange-pop-rolls.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/tapes/neon-lemon-rolls.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/tapes/bubblegum-pink-hoop.webp": [
+    1800,
+    1200
+  ],
+  "/assets/products/tapes/cotton-candy-hoop.webp": [
+    1800,
+    1200
+  ],
+  "/assets/products/tapes/kiwi-gold-hoop.webp": [
+    1800,
+    1200
+  ],
+  "/assets/products/tapes/rainbow-hoop.webp": [
+    1800,
+    1350
+  ],
+  "/assets/products/tapes/orange-pop-hoop.webp": [
+    1800,
+    1200
+  ],
+  "/assets/products/tapes/neon-lemon-hoop.webp": [
+    1800,
+    1200
+  ],
+  "/assets/products/hoops/taped-hoop-green.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/hoops/taped-hoop-lilac.webp": [
+    1200,
+    1800
+  ],
+  "/assets/ryana/dance/dance-mudra-sun.webp": [
+    1200,
+    1800
+  ],
+  "/assets/ryana/dance/dance-arches.webp": [
+    1800,
+    1200
+  ],
+  "/assets/ryana/dance/dance-arches-pose.webp": [
+    1200,
+    1800
+  ],
+  "/assets/products/hoops/taped-hoop-cotton-candy.webp": [
+    1200,
+    1800
   ]
 }

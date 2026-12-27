@@ -1,6 +1,6 @@
 # Ryflo — Find Your Flow
 
-The website for **Ryflo**, the hoop-tape brand founded by hula hoop performer and India Book of Records holder **Ryana Singh**.
+The website for **Ryflo**, the hoop-tape and taped-hoop brand founded by hula hoop performer and India Book of Records holder **Ryana Singh**.
 Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and Motion.
 
 ```bash
@@ -32,7 +32,11 @@ To add an image: export it to `public/assets/<folder>/<name>.webp` and add its `
 | --- | --- | --- |
 | Enquiry emails (classes, bookings, contact) via [Resend](https://resend.com) | `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, optional `ENQUIRY_FROM_EMAIL` | Dev: saved to `.data/enquiries.jsonl`. Production: form says enquiries aren't switched on yet — no fake success. |
 | Payments via Razorpay | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Checkout explains payments aren't live; nothing is charged or "placed". |
-| Canonical URL for SEO | `NEXT_PUBLIC_SITE_URL` | Defaults to `https://ryflo.in`. |
+| Canonical URL for SEO | `NEXT_PUBLIC_SITE_URL` | Defaults to `https://www.ryfloo.com`. |
+
+Link previews: each page's title, description and picture are set with `pageMeta()` (`src/lib/seo.ts`). The pictures in `public/assets/og` are drawn from `src/content/og-cards.json` by `npm run build && npm run og`.
+
+**For now:** enquiries and orders go to the address in `site.contact.email` (`src/content/site.ts`). The enquiry form (`EnquiryForm`) and online checkout (`CheckoutView`) are kept in the code but not shown.
 
 Razorpay flow: `POST /api/checkout` prices the cart on the server and creates an order → Razorpay Checkout opens → `POST /api/checkout/verify` checks the signature → `/checkout/confirmation`.
 Still to do before taking real orders: shipping charges (`priceCart` in `src/lib/checkout.ts`), order storage, and customer confirmation emails.

@@ -38,7 +38,7 @@ export function BookSection() {
             </ul>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <ButtonLink href="/performances#book" variant="holo" size="lg">
-                Book Ryana
+                Book for your event
               </ButtonLink>
               <ButtonLink href="/performances" variant="outline-light" size="lg">
                 See performances
@@ -47,28 +47,26 @@ export function BookSection() {
           </Reveal>
         </div>
 
-        {/* reel — hover to play */}
+        {/* reel — hover to play, or plays by itself on touch screens */}
         <div className="relative mt-20 md:mt-28">
           <div className="absolute -top-16 right-4 z-10 hidden w-32 text-blush md:block">
             <CircularText text="LIVE • ON STAGE • IN FLOW • " duration={14} reverse>
               <Star className="h-5 w-5 text-blush-deep" />
             </CircularText>
           </div>
-          <ul className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none]">
-            {performanceReel.filter((v) => v !== videos.flowArt && v !== videos.goldenHour).map((v, i) => (
+          <ul className="grid grid-cols-2 items-start gap-3 sm:grid-cols-4 sm:gap-4 lg:gap-6">
+            {performanceReel.filter((v) => v !== videos.flowArt && v !== videos.goldenHour && v !== videos.whiteRoom).map((v) => (
               <li
                 key={v.src}
-                className="relative aspect-[9/16] w-[62vw] shrink-0 snap-center overflow-hidden rounded-[999px_999px_2rem_2rem] sm:w-[36vw] md:w-[23%]"
-                style={{ marginTop: i % 2 ? "3rem" : 0 }}
+                className="relative aspect-[3/4] overflow-hidden rounded-[999px_999px_1.5rem_1.5rem] even:mt-6 sm:aspect-[9/16] lg:rounded-b-[2rem] lg:even:mt-12"
               >
                 <VideoTile video={v} mode="hover" />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-5 pt-16 font-serif text-lg italic">
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-3 pt-12 text-center font-serif text-sm italic leading-snug lg:p-5 lg:pt-16 lg:text-lg">
                   {v.title}
                 </span>
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-center text-xs text-blush/50 md:text-left">Hover or focus a clip to play · scroll sideways for more</p>
         </div>
       </div>
     </section>

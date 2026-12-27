@@ -6,8 +6,11 @@ import { AnimatePresence, motion } from "motion/react";
 import { Trash2 } from "lucide-react";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { useCart } from "@/lib/cart";
+import { imagesFor } from "@/content/products";
 import { formatINR } from "@/lib/format";
 import { ButtonLink } from "@/components/ui/Button";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { mailto, site } from "@/content/site";
 import { Hoop } from "@/components/ui/Hoop";
 import { Sparkles } from "@/components/ui/Sparkles";
 
@@ -35,6 +38,18 @@ export function CartView() {
   if (!ready) return <div className="h-[50vh]" aria-busy="true" />;
   if (lines.length === 0) return <EmptyCart />;
 
+  const order = [
+    "Hi Ryflo! I'd like to order:",
+    "",
+    ...lines.map((l) => `- ${l.qty} x ${l.product.name}${l.option ? ` (${l.option})` : ""}: ${formatINR((l.product.price ?? 0) * l.qty)}`),
+    "",
+    `Total before shipping: ${formatINR(subtotal)}`,
+    "",
+    "My name:",
+    "My delivery address:",
+    "My phone number:",
+  ].join("\n");
+
   return (
     <>
       <h1 className="display text-[clamp(3rem,8vw,6rem)]">
@@ -54,7 +69,7 @@ export function CartView() {
                 className="flex items-start gap-4 py-6 sm:items-center sm:gap-5"
               >
                 <Link href={`/shop/${l.slug}`} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full sm:h-28 sm:w-28">
-                  <Image src={l.product.images[0].src} alt={l.product.images[0].alt} width={l.product.images[0].width} height={l.product.images[0].height} sizes="112px" className="h-full w-full object-cover" />
+                  <Image src={imagesFor(l.product, l.option)[0].src} alt={imagesFor(l.product, l.option)[0].alt} width={imagesFor(l.product, l.option)[0].width} height={imagesFor(l.product, l.option)[0].height} sizes="112px" className="h-full w-full object-cover" />
                 </Link>
                 <div className="min-w-0 flex-1">
                   <Link href={`/shop/${l.slug}`} className="display text-2xl hover:italic sm:text-3xl">
@@ -90,16 +105,29 @@ export function CartView() {
             </div>
             <div className="flex justify-between text-wine/70">
               <dt>Shipping</dt>
-              <dd>Confirmed at checkout</dd>
+              <dd>Confirmed by email</dd>
             </div>
           </dl>
           <div className="mt-6 flex justify-between border-t border-wine/20 pt-5 text-xl">
             <span>Total</span>
             <span className="font-semibold">{formatINR(subtotal)}</span>
           </div>
-          <ButtonLink href="/checkout" size="lg" className="mt-8 w-full">
-            Continue to checkout
+          <div className="mt-8 rounded-[1.5rem] bg-ivory p-5">
+            <p className="display text-2xl">Almost yours!</p>
+            <p className="mt-2 text-wine/75">
+              We&apos;re taking orders by email for now. Please send your order to{" "}
+              <a href={mailto("My Ryflo order", order)} className="break-words font-semibold text-wine underline underline-offset-4">
+                {site.contact.email}
+              </a>{" "}
+              and we&apos;ll reply to confirm shipping and payment. Thank you!
+            </p>
+          </div>
+          <ButtonLink href={mailto("My Ryflo order", order)} size="lg" className="mt-5 w-full">
+            Email my order
           </ButtonLink>
+          <div className="mt-4 text-center">
+            <CopyButton text={order} label="Copy order details" />
+          </div>
           <Link href="/shop" className="mt-4 block text-center text-sm underline underline-offset-4">
             Keep shopping
           </Link>

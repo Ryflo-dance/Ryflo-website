@@ -1,0 +1,123 @@
+{
+  "home": {
+    "eyebrow": "Holographic tapes, hoops & classes",
+    "title": "Find",
+    "accent": "your flow.",
+    "image": "ryana/portraits/ryana-neon-hoops",
+    "position": "50% 35%",
+    "alt": "Ryflo, Find Your Flow: Ryana Singh smiling through two neon taped hoops"
+  },
+  "about": {
+    "eyebrow": "Meet the founder",
+    "title": "The story of",
+    "accent": "Ryana Singh.",
+    "image": "ryana/portraits/ryana-medal-portrait",
+    "alt": "Meet Ryana Singh, India Book of Records holder and founder of Ryflo"
+  },
+  "shop": {
+    "eyebrow": "The Ryflo shop",
+    "title": "Hoop tapes",
+    "accent": "& taped hoops.",
+    "image": "products/hoops/taped-hoops-close",
+    "alt": "Taped hula hoops in several holographic colours"
+  },
+  "classes": {
+    "eyebrow": "Classes & workshops",
+    "title": "Learn hula hoop",
+    "accent": "& classical dance.",
+    "image": "ryana/hooping/ryana-studio-hoops",
+    "alt": "Ryana posing with hula hoops in the studio"
+  },
+  "performances": {
+    "eyebrow": "Performances & bookings",
+    "title": "A live hoop show",
+    "accent": "for your event.",
+    "image": "ryana/stage/fire-hoop-stage",
+    "position": "50% 75%",
+    "alt": "Ryana spinning a fire hoop on a dark stage"
+  },
+  "records": {
+    "eyebrow": "Record with Ryana",
+    "title": "Make a record",
+    "accent": "with Ryana.",
+    "image": "ryana/record/ryana-record-certificate",
+    "alt": "Ryana holding her India Book of Records certificate"
+  },
+  "gallery": {
+    "eyebrow": "Gallery",
+    "title": "Rooftops, stages",
+    "accent": "& studio floors.",
+    "image": "ryana/portraits/ryana-two-hoops",
+    "alt": "Ryana outdoors with two taped hula hoops"
+  },
+  "semi-classical": {
+    "eyebrow": "Gallery",
+    "title": "Semi-classical",
+    "accent": "dance.",
+    "image": "ryana/dance/dance-semi-classical",
+    "alt": "Ryana in a red dress balancing in a semi-classical pose by the river"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Say hello,",
+    "accent": "let's flow.",
+    "image": "ryana/portraits/ryana-violet-hoop",
+    "alt": "Ryana looking back through a violet taped hoop"
+  },
+  "shop-lilac": {
+    "eyebrow": "Ryflo hoop tape",
+    "title": "Lilac",
+    "accent": "holographic tape.",
+    "image": "products/tapes/lilac-rolls",
+    "alt": "Ryflo Lilac holographic hula hoop tape"
+  },
+  "shop-bubblegum-pink": {
+    "eyebrow": "Ryflo hoop tape",
+    "title": "Bubblegum Pink",
+    "accent": "holographic tape.",
+    "image": "products/tapes/bubblegum-pink-rolls",
+    "alt": "Ryflo Bubblegum Pink holographic hula hoop tape"
+  },
+  "shop-cotton-candy": {
+    "eyebrow": "Ryflo hoop tape",
+    "title": "Cotton Candy",
+    "accent": "holographic tape.",
+    "image": "products/tapes/cotton-candy-rolls",
+    "alt": "Ryflo Cotton Candy holographic hula hoop tape"
+  },
+  "shop-kiwi-gold": {
+    "eyebrow": "Ryflo hoop tape",
+    "title": "Kiwi Gold",
+    "accent": "holographic tape.",
+    "image": "products/tapes/kiwi-gold-rolls",
+    "alt": "Ryflo Kiwi Gold holographic hula hoop tape"
+  },
+  "shop-rainbow": {
+    "eyebrow": "Ryflo hoop tape",
+    "title": "Rainbow",
+    "accent": "holographic tape.",
+    "image": "products/tapes/rainbow-rolls",
+    "alt": "Ryflo Rainbow holographic hula hoop tape"
+  },
+  "shop-orange-pop": {
+    "eyebrow": "Ryflo hoop tape",
+    "title": "Orange Pop",
+    "accent": "holographic tape.",
+    "image": "products/tapes/orange-pop-rolls",
+    "alt": "Ryflo Orange Pop holographic hula hoop tape"
+  },
+  "shop-neon-lemon": {
+    "eyebrow": "Ryflo hoop tape",
+    "title": "Neon Lemon",
+    "accent": "holographic tape.",
+    "image": "products/tapes/neon-lemon-rolls",
+    "alt": "Ryflo Neon Lemon holographic hula hoop tape"
+  },
+  "shop-taped-hula-hoop": {
+    "eyebrow": "The Ryflo shop",
+    "title": "Taped hula hoop",
+    "accent": "in your colour.",
+    "image": "products/hoops/taped-hoops-all",
+    "alt": "Taped hula hoops in every Ryflo colour laid out on the grass"
+  }
+}

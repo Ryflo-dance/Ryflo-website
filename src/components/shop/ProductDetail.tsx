@@ -6,7 +6,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Truck } from "lucide-react";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
-import { purchasable, statusLabel, type Product } from "@/content/products";
+import { imagesFor, purchasable, tapeFinish, statusLabel, type Product } from "@/content/products";
 import { site } from "@/content/site";
 import { formatINR, cn } from "@/lib/format";
 import { useCart } from "@/lib/cart";
@@ -21,15 +21,19 @@ export function ProductDetail({ product }: { product: Product }) {
   const [option, setOption] = useState(product.options?.[0]?.values[0]);
   const { add } = useCart();
   const canBuy = purchasable(product);
-  const image = product.images[active];
+  // picking a colour shows that colour's photos first
+  const images = imagesFor(product, option);
+  const image = images[active];
+  // a taped hoop previews the finish of the tape colour that is picked
+  const finish = tapeFinish(option) ?? product.finish;
 
   return (
-    <div className="grid gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+    <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
       {/* media */}
       <div className="relative">
         <div className="relative mx-auto aspect-square w-full max-w-[640px]">
           <div className="absolute inset-[-5%]">
-            <Hoop finish={product.finish} thickness={4} speed={5} />
+            <Hoop finish={finish} thickness={4} speed={5} />
           </div>
           <div className="absolute inset-[3%] overflow-hidden rounded-full bg-blush">
             <AnimatePresence mode="popLayout" initial={false}>
@@ -47,15 +51,15 @@ export function ProductDetail({ product }: { product: Product }) {
           </div>
           <Sparkles />
         </div>
-        {product.images.length > 1 && (
+        {images.length > 1 && (
           <div className="mt-8 flex justify-center gap-3" role="group" aria-label="Product images">
-            {product.images.map((im, i) => (
+            {images.map((im, i) => (
               <button
                 key={im.src}
                 onClick={() => setActive(i)}
                 aria-label={`Show image ${i + 1}`}
                 aria-pressed={i === active}
-                className={cn("h-20 w-20 overflow-hidden rounded-full ring-offset-4 ring-offset-ivory transition", i === active ? "ring-2 ring-wine" : "opacity-70 hover:opacity-100")}
+                className={cn("h-16 w-16 overflow-hidden rounded-full ring-offset-4 sm:h-20 sm:w-20 ring-offset-ivory transition", i === active ? "ring-2 ring-wine" : "opacity-70 hover:opacity-100")}
               >
                 <Image src={im.src} alt="" width={im.width} height={im.height} sizes="80px" className="h-full w-full object-cover" />
               </button>
@@ -77,13 +81,22 @@ export function ProductDetail({ product }: { product: Product }) {
         <p className="mt-8 max-w-lg text-lg leading-relaxed text-wine/80">{product.description}</p>
 
         {product.options?.map((o) => (
-          <fieldset key={o.name} className="mt-8">
+          <fieldset key={o.name} className="mt-8 min-w-0">
             <legend className="eyebrow text-wine/70">{o.name}</legend>
+            {/* stacked layouts: the main photo is scrolled away by now, so show the chosen colour here too */}
+            {option && product.optionImages?.[option] && (
+              <Image src={images[0].src} alt="" width={images[0].width} height={images[0].height} sizes="92vw" className="mt-4 aspect-[2/1] w-full rounded-[1.5rem] object-cover lg:hidden" />
+            )}
             <div className="mt-3 flex flex-wrap gap-2">
               {o.values.map((v) => (
                 <label key={v} className="cursor-pointer">
-                  <input type="radio" name={o.name} value={v} checked={option === v} onChange={() => setOption(v)} className="peer sr-only" />
-                  <span className="block rounded-full border border-wine/25 px-4 py-2 text-sm peer-checked:border-wine peer-checked:bg-wine peer-checked:text-blush peer-focus-visible:ring-2 peer-focus-visible:ring-wine">{v}</span>
+                  <input type="radio" name={o.name} value={v} checked={option === v} onChange={() => { setOption(v); setActive(0); setAdded(false); }} className="peer sr-only" />
+                  <span className="flex items-center gap-2 rounded-full border border-wine/25 px-4 py-2 text-sm peer-checked:border-wine peer-checked:bg-wine peer-checked:text-blush peer-focus-visible:ring-2 peer-focus-visible:ring-wine">
+                    {tapeFinish(v) && (
+                      <span aria-hidden className="h-4 w-4 rounded-full ring-1 ring-wine/15" style={{ background: `linear-gradient(135deg, ${tapeFinish(v)!.palette.join(", ")})` }} />
+                    )}
+                    {v}
+                  </span>
                 </label>
               ))}
             </div>

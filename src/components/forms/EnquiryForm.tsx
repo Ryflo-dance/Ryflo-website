@@ -25,7 +25,7 @@ const FIELDS: Record<EnquiryKind, FieldDef[]> = {
     { name: "email", label: "Email", type: "email", required: true, autoComplete: "email", half: true },
     { name: "phone", label: "Phone / WhatsApp", type: "tel", required: true, autoComplete: "tel", half: true },
     { name: "classType", label: "Class or workshop", type: "select", required: true, options: classOfferings.map((c) => ({ value: c.id, label: c.title })), half: true },
-    { name: "level", label: "Experience level", type: "select", required: true, options: opts(experienceLevels), half: true },
+    { name: "level", label: "Experience level", type: "select", required: true, options: experienceLevels.map((l, i) => ({ value: l, label: i ? l : "Completely new" })), half: true },
     { name: "location", label: "In person or online?", type: "select", required: true, options: opts(classLocations), half: true },
     { name: "message", label: "Anything else Ryana should know?", type: "textarea", placeholder: "Age of the learner, goals, preferred days…" },
   ],

@@ -18,7 +18,7 @@ export function Footer() {
             <Logo className="text-[clamp(4rem,10vw,7rem)] text-blush" />
             <p className="mt-4 max-w-sm font-serif text-2xl italic text-blush/85">Holographic hoop tapes by Ryana Singh.</p>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-blush/70">
-              Holographic hoop tapes, hula hoop classes and live performances — from the world of {site.founder}.
+              Holographic hoop tapes, taped hoops, classes and live performances — from the world of {site.founder}.
             </p>
           </div>
           <div>
@@ -55,6 +55,11 @@ export function Footer() {
                 <Link href="/performances#book" className="underline-offset-4 hover:underline">
                   Book a performance
                 </Link>
+              </li>
+              <li>
+                <a href={site.callUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                  Book a session
+                </a>
               </li>
               {site.contact.email && (
                 <li>

@@ -22,7 +22,12 @@ export type Product = {
   /** Optional detail rows (width, length, material…). Only shown when filled in. */
   specs?: { label: string; value: string }[];
   options?: { name: string; values: string[] }[];
+  /** Photos for each option value; the first one is also the cart picture. */
+  optionImages?: Record<string, Img[]>;
 };
+
+/** Tape colours a taped hoop can be ordered in: the same names as the tapes below. */
+const tapeColours = ["Lilac", "Bubblegum Pink", "Cotton Candy", "Kiwi Gold", "Rainbow", "Orange Pop", "Neon Lemon"];
 
 /**
  * Prices come from Ryana's product sheet (Nov 2026).
@@ -40,9 +45,9 @@ export const products: Product[] = [
     description:
       "A dreamy, opalescent wrap that flickers between lilac, ice-blue and pearl as your hoop turns. Understated in daylight, quietly magical under stage lights.",
     images: [
+      img("products/tapes/lilac-rolls", "Lilac holographic tape rolls in the studio"),
+      img("products/hoops/taped-hoop-lilac", "Ryana looking through a hoop wrapped in lilac tape"),
       img("products/tapes/lilac-studio", "Lilac holographic tape rolls on a soft studio backdrop"),
-      img("products/tapes/lilac-1", "Rolls of Lilac holographic hoop tape held in hand"),
-      img("products/tapes/lilac-2", "Lilac tape catching aqua and pink reflections"),
     ],
     finish: { palette: ["#e9dcff", "#bfe3ff", "#ffd6f0", "#f5f0ff"], shine: "#ffffff" },
   },
@@ -57,9 +62,9 @@ export const products: Product[] = [
     description:
       "Playful, punchy and unmistakably Ryflo. Bubblegum Pink flashes from candy pink to electric violet with every rotation.",
     images: [
+      img("products/tapes/bubblegum-pink-rolls", "Bubblegum Pink holographic tape rolls in the studio"),
+      img("products/tapes/bubblegum-pink-hoop", "Close-up of a hula hoop wrapped in Bubblegum Pink tape"),
       img("products/tapes/bubblegum-pink-studio", "Bubblegum Pink tape rolls stacked in the studio"),
-      img("products/tapes/bubblegum-pink-1", "Bubblegum Pink holographic tape rolls"),
-      img("products/tapes/bubblegum-pink-2", "Bubblegum Pink tape in soft daylight"),
     ],
     finish: { palette: ["#ff4fa3", "#b05cff", "#ff9bd0", "#6f7dff"], shine: "#ffe1f2" },
   },
@@ -74,8 +79,9 @@ export const products: Product[] = [
     description:
       "A sunset in a roll — warm peach melting into periwinkle and blush. Made for flowy, dreamy routines.",
     images: [
+      img("products/tapes/cotton-candy-rolls", "Cotton Candy holographic tape rolls in the studio"),
+      img("products/tapes/cotton-candy-hoop", "Close-up of a hula hoop wrapped in Cotton Candy tape"),
       img("products/tapes/cotton-candy-studio", "Cotton Candy tape rolls shifting from peach to blue"),
-      img("products/tapes/cotton-candy-1", "Cotton Candy holographic tape with peach and periwinkle tones"),
     ],
     finish: { palette: ["#8f86f5", "#f7ad78", "#f4b5e0", "#8fd3f2"], shine: "#fff3e6" },
   },
@@ -90,9 +96,9 @@ export const products: Product[] = [
     description:
       "Warm gold that turns zesty green and coral as it catches the light. Bright, sunny and full of energy.",
     images: [
+      img("products/tapes/kiwi-gold-rolls", "Kiwi Gold holographic tape rolls in the studio"),
+      img("products/tapes/kiwi-gold-hoop", "Close-up of a hula hoop wrapped in Kiwi Gold tape"),
       img("products/tapes/kiwi-gold-studio", "Kiwi Gold tape rolls glinting green and gold"),
-      img("products/tapes/kiwi-gold-1", "Kiwi Gold holographic tape rolls"),
-      img("products/tapes/kiwi-gold-2", "Stack of Kiwi Gold tape with lime reflections"),
     ],
     finish: { palette: ["#d7e36a", "#f3b257", "#9ed6ae", "#ee8d86"], shine: "#fffbe0" },
   },
@@ -107,8 +113,9 @@ export const products: Product[] = [
     description:
       "A full-spectrum holographic finish that throws colour in every direction. For hoopers who want to be seen from the back row.",
     images: [
+      img("products/tapes/rainbow-rolls", "Rainbow holographic tape rolls in the studio"),
+      img("products/tapes/rainbow-hoop", "Close-up of a hula hoop wrapped in Rainbow tape"),
       img("products/tapes/rainbow-studio", "Rainbow holographic tape rolls in the studio"),
-      img("products/tapes/rainbow-1", "Rainbow holographic tape with blue and pink reflections"),
     ],
     finish: { palette: ["#6b7bff", "#ff6bb5", "#ffd56b", "#63e0c6"], shine: "#ffffff" },
   },
@@ -123,9 +130,9 @@ export const products: Product[] = [
     description:
       "Juicy coral and tangerine that glints gold at the edges. Pure joy on a sunny afternoon or under warm stage lights.",
     images: [
+      img("products/tapes/orange-pop-rolls", "Orange Pop holographic tape rolls in the studio"),
+      img("products/tapes/orange-pop-hoop", "Close-up of a hula hoop wrapped in Orange Pop tape"),
       img("products/tapes/orange-pop-studio", "Orange Pop tape rolls in warm studio light"),
-      img("products/tapes/orange-pop-1", "Orange Pop holographic tape in coral and pink"),
-      img("products/tapes/orange-pop-2", "Orange Pop tape with golden tones"),
     ],
     finish: { palette: ["#ff5a50", "#ffb347", "#ff7fa9", "#ffd27a"], shine: "#fff0d6" },
   },
@@ -140,27 +147,55 @@ export const products: Product[] = [
     description:
       "Our boldest finish. Neon Lemon glows acid-green with flashes of orange — and really comes alive under blacklight.",
     images: [
+      img("products/tapes/neon-lemon-rolls", "Neon Lemon holographic tape rolls in the studio"),
+      img("products/tapes/neon-lemon-hoop", "Close-up of a hula hoop wrapped in Neon Lemon tape"),
       img("products/tapes/neon-lemon-studio", "A roll of Neon Lemon tape glowing against blue"),
-      img("products/tapes/neon-lemon-2", "Neon Lemon holographic tape glowing green"),
-      img("products/tapes/neon-lemon-1", "Neon Lemon tape glowing under UV light"),
     ],
     finish: { palette: ["#c4ff3a", "#5dff8a", "#f2ff73", "#ff9d57"], shine: "#f7ffd6" },
   },
   {
-    slug: "custom-ryflo-hoop",
-    name: "Custom Ryflo Hoop",
+    slug: "taped-hula-hoop",
+    name: "Taped Hula Hoop",
     category: "hoops",
-    collections: [],
-    price: null,
-    status: "coming-soon",
-    tagline: "A hoop wrapped in the Ryflo finish of your choice.",
+    collections: ["featured", "new"],
+    price: 1999,
+    status: "in-stock",
+    tagline: "Your favourite Ryflo tape, already on the hoop.",
     description:
-      "Ready-to-flow hoops are on the way. Tell us what you are looking for and Ryana will get back to you personally.",
+      "A hula hoop that arrives wrapped in Ryflo holographic tape, so you can skip the taping and go straight to the spinning. Choose any of our seven tape colours.",
     images: [
-      img("products/tapes/collection-studio", "Every Ryflo tape colour together in the studio"),
-      img("products/tapes/collection-stack-night", "A stack of Ryflo tapes in every colour"),
+      img("products/hoops/taped-hoops-all", "Taped hula hoops in every Ryflo colour laid out on the grass"),
+      img("products/hoops/taped-hoops-close", "Close-up of hula hoops wrapped in holographic tape"),
     ],
     finish: { palette: ["#ff6bb5", "#9a8cff", "#6be0c8", "#ffd56b"], shine: "#ffffff" },
+    options: [{ name: "Tape colour", values: tapeColours }],
+    optionImages: {
+      Lilac: [
+        img("products/hoops/taped-hoops-violet", "Hula hoops wrapped in Lilac tape"),
+        img("products/hoops/taped-hoop-lilac", "Ryana holding a hoop wrapped in Lilac tape"),
+      ],
+      "Bubblegum Pink": [
+        img("products/tapes/bubblegum-pink-hoop", "Hula hoops wrapped in Bubblegum Pink tape"),
+        img("ryana/portraits/ryana-pink-hoop", "Ryana holding a hoop wrapped in Bubblegum Pink tape"),
+      ],
+      "Cotton Candy": [
+        img("products/tapes/cotton-candy-hoop", "Close-up of a hula hoop wrapped in Cotton Candy tape"),
+        img("products/hoops/taped-hoop-cotton-candy", "Ryana holding a hoop wrapped in Cotton Candy tape"),
+      ],
+      "Kiwi Gold": [
+        img("products/tapes/kiwi-gold-hoop", "Hula hoop wrapped in Kiwi Gold tape"),
+        img("products/hoops/taped-hoop-green", "Ryana spinning a hoop wrapped in Kiwi Gold tape"),
+      ],
+      Rainbow: [img("products/tapes/rainbow-hoop", "Hula hoop wrapped in Rainbow tape")],
+      "Orange Pop": [
+        img("products/tapes/orange-pop-hoop", "Hula hoops wrapped in Orange Pop tape"),
+        img("products/hoops/taped-hoop-orange", "Ryana framed by a hoop wrapped in Orange Pop tape"),
+      ],
+      "Neon Lemon": [
+        img("products/tapes/neon-lemon-hoop", "Hula hoops wrapped in Neon Lemon tape"),
+        img("ryana/portraits/ryana-neon-hoops", "Ryana smiling through two hoops wrapped in Neon Lemon tape"),
+      ],
+    },
   },
 ];
 
@@ -182,6 +217,12 @@ export function filterProducts(id: CategoryId) {
   if (id === "tapes" || id === "hoops") return products.filter((p) => p.category === id);
   return products.filter((p) => p.collections.includes(id));
 }
+
+/** All photos to show for a product, with the chosen option's own photos first. */
+export const imagesFor = (p: Product, option?: string): Img[] => [...((option && p.optionImages?.[option]) || []), ...p.images];
+
+/** The finish of the tape with this name, if there is one. */
+export const tapeFinish = (name?: string) => products.find((p) => p.category === "tapes" && p.name === name)?.finish;
 
 export const purchasable = (p: Product) => p.price !== null && (p.status === "in-stock" || p.status === "low-stock");
 
