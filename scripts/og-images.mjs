@@ -39,17 +39,15 @@ function shoot(html, width, height) {
 const cardHtml = (c) => `<!doctype html><meta charset="utf-8"><style>${fonts}
 *{box-sizing:border-box;margin:0}
 body{width:1200px;height:630px;overflow:hidden;background:#fadcf0;color:#580b1d;position:relative;font-family:"DM Sans"}
-.text{position:absolute;left:70px;top:0;height:630px;width:650px;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font-size:19px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#a8446b}
-h1{font:400 84px/1 Fraunces;font-variation-settings:"SOFT" 100;letter-spacing:-.03em;margin-top:24px;white-space:nowrap;width:max-content}
-.brand{position:absolute;left:70px;bottom:52px;font:italic 400 44px/1 Fraunces;letter-spacing:-.03em}
-.top{position:absolute;left:70px;top:58px;font-size:20px;opacity:.75}
-.ring{position:absolute;left:712px;top:47px;width:536px;height:536px;border-radius:50%;background:conic-gradient(#ff9ed2,#c7b6ff,#9fe7ff,#ffe9a8,#ff9ed2)}
-.photo{position:absolute;left:726px;top:61px;width:508px;height:508px;border-radius:50%;background:#fff8f2 url("${pathToFileURL(path.join(root, "public/assets", `${c.image}.webp`)).href}") ${c.position ?? "50% 25%"}/cover}
-.ring,.photo{transform:translateX(-68px)}
-</style><div class="ring"></div><div class="photo"></div>
-<div class="text"><p class="eyebrow">${esc(c.eyebrow)}</p><h1>${esc(c.title)}<br><em>${esc(c.accent)}</em></h1></div><p class="brand">Ryflo</p>
-<script>const h=document.querySelector("h1");document.fonts.ready.then(()=>{let s=84;while(h.scrollWidth>555&&s>40)h.style.fontSize=--s+"px"})</script>`;
+.ring{position:absolute;left:574px;top:-10px;width:700px;height:650px;border-radius:325px 0 0 325px;background:linear-gradient(160deg,#ff9ed2,#c7b6ff 35%,#9fe7ff 65%,#ffe9a8)}
+.photo{position:absolute;left:588px;top:0;width:612px;height:630px;border-radius:315px 0 0 315px;background:#fff8f2 url("${pathToFileURL(path.join(root, "public/assets", `${c.image}.webp`)).href}") ${c.position ?? "50% 25%"}/${c.zoom ?? "cover"} no-repeat}
+.brand{position:absolute;left:64px;top:52px;font:italic 400 58px/1 Fraunces;letter-spacing:-.04em}
+.text{position:absolute;left:64px;bottom:64px}
+h1{font:400 104px/.98 Fraunces;font-variation-settings:"SOFT" 100;letter-spacing:-.035em;white-space:nowrap;width:max-content}
+.eyebrow{margin-top:28px;font-size:25px;font-weight:500;white-space:nowrap}
+</style><div class="ring"></div><div class="photo"></div><p class="brand">Ryflo</p>
+<div class="text"><h1>${esc(c.title)}<br><em>${esc(c.accent)}</em></h1><p class="eyebrow">${esc(c.eyebrow)}</p></div>
+<script>const h=document.querySelector("h1");document.fonts.ready.then(()=>{let s=104;while(h.scrollWidth>478&&s>40)h.style.fontSize=--s+"px"})</script>`;
 
 try {
   mkdirSync(out, { recursive: true });

@@ -1,11 +1,11 @@
 {
   "home": {
-    "eyebrow": "Holographic tapes, hoops & classes",
+    "eyebrow": "Hoop tapes, classes & live shows",
     "title": "Find",
     "accent": "your flow.",
-    "image": "ryana/portraits/ryana-neon-hoops",
-    "position": "50% 35%",
-    "alt": "Ryflo, Find Your Flow: Ryana Singh smiling through two neon taped hoops"
+    "image": "ryana/portraits/ryana-taped-hoops",
+    "position": "50% 45%",
+    "alt": "Ryflo, Find Your Flow: Ryana Singh laughing with a stack of taped hula hoops in every colour"
   },
   "about": {
     "eyebrow": "Meet the founder",
@@ -18,15 +18,17 @@
     "eyebrow": "The Ryflo shop",
     "title": "Hoop tapes",
     "accent": "& taped hoops.",
-    "image": "products/hoops/taped-hoops-close",
-    "alt": "Taped hula hoops in several holographic colours"
+    "image": "ryana/portraits/ryana-neon-hoops",
+    "alt": "Ryana smiling through two hoops wrapped in neon holographic tape",
+    "position": "50% 35%"
   },
   "classes": {
     "eyebrow": "Classes & workshops",
     "title": "Learn hula hoop",
     "accent": "& classical dance.",
     "image": "ryana/hooping/ryana-studio-hoops",
-    "alt": "Ryana posing with hula hoops in the studio"
+    "alt": "Ryana posing with hula hoops in the studio",
+    "position": "50% 45%"
   },
   "performances": {
     "eyebrow": "Performances & bookings",
@@ -47,22 +49,25 @@
     "eyebrow": "Gallery",
     "title": "Rooftops, stages",
     "accent": "& studio floors.",
-    "image": "ryana/portraits/ryana-two-hoops",
-    "alt": "Ryana outdoors with two taped hula hoops"
+    "image": "ryana/portraits/ryana-hoop-fan",
+    "alt": "Ryana holding a fan of colourful taped hula hoops",
+    "position": "50% 30%"
   },
   "semi-classical": {
     "eyebrow": "Gallery",
     "title": "Semi-classical",
     "accent": "dance.",
     "image": "ryana/dance/dance-semi-classical",
-    "alt": "Ryana in a red dress balancing in a semi-classical pose by the river"
+    "alt": "Ryana in a red dress balancing in a semi-classical pose by the river",
+    "position": "50% 50%"
   },
   "contact": {
     "eyebrow": "Contact",
     "title": "Say hello,",
     "accent": "let's flow.",
     "image": "ryana/portraits/ryana-violet-hoop",
-    "alt": "Ryana looking back through a violet taped hoop"
+    "alt": "Ryana looking back through a violet taped hoop",
+    "position": "50% 50%"
   },
   "shop-lilac": {
     "eyebrow": "Ryflo hoop tape",

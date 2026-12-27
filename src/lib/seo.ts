@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import cards from "@/content/og-cards.json";
 import { site } from "@/content/site";
 
+/** Raise this after redrawing the pictures, so WhatsApp and others fetch the new ones. */
+const CARD_VERSION = 2;
+
 export type CardName = keyof typeof cards;
 
 const isCard = (name: string): name is CardName => name in cards;
@@ -9,7 +12,7 @@ const isCard = (name: string): name is CardName => name in cards;
 /** The branded 1200×630 preview picture for a page, or undefined if none has been made. */
 export function ogCard(name: string) {
   if (!isCard(name)) return undefined;
-  return { url: `/assets/og/${name}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: cards[name].alt };
+  return { url: `/assets/og/${name}.jpg?v=${CARD_VERSION}`, width: 1200, height: 630, type: "image/jpeg", alt: cards[name].alt };
 }
 
 /** Search and link-preview tags for one page: every page gets its own canonical link, title, text and picture. */
