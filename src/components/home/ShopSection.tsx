@@ -29,7 +29,7 @@ export function ShopSection() {
             <h2 id="shop-title" className="display mt-5 max-w-4xl text-[clamp(2.8rem,7.5vw,6.6rem)]">
               <StaggerWords text="Your hoop deserves" />
               <br />
-              <StaggerWords text="a little" delay={0.2} /> <em className="holo-text pr-2"><StaggerWords text="sparkle." delay={0.3} /></em>
+              <StaggerWords text="a little" delay={0.2} /> <em><StaggerWords text="sparkle." wordClassName="holo-text pr-2" delay={0.3} /></em>
             </h2>
           </div>
           <Reveal delay={0.2} className="max-w-sm">

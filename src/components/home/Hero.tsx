@@ -71,8 +71,8 @@ export function Hero() {
             <br />
             <span className="sm:whitespace-nowrap">
               <StaggerWords text="inside the" delay={0.45} play={go} />{" "}
-              <em className="holo-text pr-2">
-                <StaggerWords text="hoop." delay={0.6} play={go} />
+              <em>
+                <StaggerWords text="hoop." wordClassName="holo-text pr-2" delay={0.6} play={go} />
               </em>
             </span>
           </h1>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
+import { cn } from "@/lib/format";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -63,11 +64,17 @@ export function CircleReveal({
 export function StaggerWords({
   text,
   className,
+  wordClassName,
   delay = 0,
   play,
 }: {
   text: string;
   className?: string;
+  /**
+   * Styles for each word. Gradient text such as `holo-text` must go here, not on a parent:
+   * Safari leaves words blank when the gradient sits outside the animated element.
+   */
+  wordClassName?: string;
   delay?: number;
   /** When provided, animates on this flag instead of on scroll-into-view. */
   play?: boolean;
@@ -86,7 +93,7 @@ export function StaggerWords({
           {...(play === undefined ? { whileInView: "shown", viewport: { once: true } } : { animate: play ? "shown" : undefined })}
         >
           <motion.span
-            className="inline-block"
+            className={cn("inline-block", wordClassName)}
             variants={{ hidden: { y: "130%", rotate: 6 }, shown: { y: "0%", rotate: 0 } }}
             transition={{ duration: 0.9, ease, delay: delay + i * 0.07 }}
           >
