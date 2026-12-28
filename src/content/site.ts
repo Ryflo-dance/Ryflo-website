@@ -12,7 +12,10 @@ export const site = {
   contact: {
     email: "hello.ryflo@gmail.com",
     whatsapp: null as string | null, // international format without +, e.g. "919999999999"
-    instagram: null as string | null, // e.g. "https://instagram.com/ryflo"
+    instagram: {
+      ryflo: { handle: "ryflo._", url: "https://www.instagram.com/ryflo._/" },
+      ryana: { handle: "ryana.singh", url: "https://www.instagram.com/ryana.singh/" },
+    },
     city: null as string | null,
   },
   /** Ryana's Calendly booking page (one-on-one hoop and dance sessions). */

@@ -56,7 +56,7 @@ export const siteJsonLd = {
       email: site.contact.email,
       description: site.description,
       founder: { "@id": `${site.url}/#ryana` },
-      ...(site.contact.instagram && { sameAs: [site.contact.instagram] }),
+      sameAs: [site.contact.instagram.ryflo.url],
     },
     {
       "@type": "WebSite",
@@ -75,6 +75,7 @@ export const siteJsonLd = {
       jobTitle: "Hula hoop performer, dancer and teacher",
       award: "India Book of Records 2026: 191 hula hoop knee spins on one leg in one minute",
       knowsAbout: ["Hula hooping", "Semi-classical dance", "Bharatanatyam"],
+      sameAs: [site.contact.instagram.ryana.url],
       worksFor: { "@id": `${site.url}/#organization` },
     },
   ],

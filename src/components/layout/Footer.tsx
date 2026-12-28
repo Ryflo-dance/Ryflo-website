@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { AtSign, Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { nav, site, whatsappLink } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
 import { Hoop } from "@/components/ui/Hoop";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
 
 export function Footer() {
   const wa = whatsappLink("Hi Ryana! I found Ryflo and would love to know more.");
@@ -75,13 +76,13 @@ export function Footer() {
                   </a>
                 </li>
               )}
-              {site.contact.instagram && (
-                <li>
-                  <a href={site.contact.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:underline">
-                    <AtSign className="h-4 w-4" /> Instagram
+              {Object.values(site.contact.instagram).map((account) => (
+                <li key={account.handle}>
+                  <a href={account.url} target="_blank" rel="noopener noreferrer" aria-label={`@${account.handle} on Instagram`} className="inline-flex items-center gap-2 hover:underline">
+                    <InstagramIcon className="h-4 w-4" /> @{account.handle}
                   </a>
                 </li>
-              )}
+              ))}
             </ul>
           </div>
         </div>

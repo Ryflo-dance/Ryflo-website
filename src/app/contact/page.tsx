@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { ReachUs } from "@/components/ui/ReachUs";
-import { whatsappLink } from "@/content/site";
+import { ButtonLink } from "@/components/ui/Button";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
+import { mailto, site, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Contact & Bookings",
@@ -21,6 +22,12 @@ const shortcuts = [
   { href: "/shop", label: "Shop the tapes" },
 ];
 
+const { ryflo } = site.contact.instagram;
+const channels = [
+  { label: "Mail", text: site.contact.email, href: mailto("Hello Ryflo"), Icon: Mail, external: false },
+  { label: "Instagram", text: `@${ryflo.handle}`, href: ryflo.url, Icon: InstagramIcon, external: true },
+];
+
 export default function ContactPage() {
   const wa = whatsappLink("Hi Ryana! I found Ryflo and would love to know more.");
   return (
@@ -32,8 +39,21 @@ export default function ContactPage() {
             <h2 className="display text-[clamp(2.2rem,4.5vw,3.6rem)]">
               Talk <em>to us.</em>
             </h2>
-            <p className="mt-4 text-lg text-wine/75">Pick a time with Ryana, or send a mail whenever you like.</p>
-            <ReachUs subject="Hello Ryflo" className="mt-8" />
+            <p className="mt-4 text-lg text-wine/75">Book a session, or drop your thoughts on mail or Insta.</p>
+            <ButtonLink href={site.callUrl} size="lg" className="mt-8">
+              Book a session
+            </ButtonLink>
+            <ul className="mt-8 divide-y divide-wine/15 border-t border-wine/15 text-lg">
+              {channels.map(({ label, text, href, Icon, external }) => (
+                <li key={label}>
+                  <a href={href} {...(external && { target: "_blank", rel: "noopener noreferrer" })} className="group flex items-center gap-3 py-4">
+                    <Icon className="h-5 w-5 shrink-0 text-rose" />
+                    <span className="sr-only">{label}: </span>
+                    <span className="font-semibold underline-offset-4 group-hover:underline">{text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="space-y-10">
             <div>
