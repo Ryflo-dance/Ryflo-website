@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import Link from "next/link";
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
@@ -15,26 +14,20 @@ export const metadata: Metadata = pageMeta({
   card: "contact",
 });
 
-const shortcuts = [
-  { href: "/classes#enquire", label: "Class enquiries" },
-  { href: "/performances#book", label: "Performance bookings" },
-  { href: "/record-with-ryana#enquire", label: "Record attempts" },
-  { href: "/shop", label: "Shop the tapes" },
-];
-
 const { ryflo } = site.contact.instagram;
+const wa = whatsappLink("Hi Ryana! I found Ryflo and would love to know more.");
 const channels = [
   { label: "Mail", text: site.contact.email, href: mailto("Hello Ryflo"), Icon: Mail, external: false },
+  ...(wa ? [{ label: "WhatsApp", text: "WhatsApp", href: wa, Icon: MessageCircle, external: true }] : []),
   { label: "Instagram", text: `@${ryflo.handle}`, href: ryflo.url, Icon: InstagramIcon, external: true },
 ];
 
 export default function ContactPage() {
-  const wa = whatsappLink("Hi Ryana! I found Ryflo and would love to know more.");
   return (
     <>
       <PageHeader eyebrow="Contact" title="Say hello," accent="let's flow." intro="Questions about an order, a collaboration idea, or just want to talk hoops? We'd love to hear from you." />
       <section className="bg-ivory py-24 md:py-32">
-        <div className="mx-auto grid max-w-[1440px] items-start gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:px-10">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div id="call" className="scroll-mt-28 rounded-[2.5rem] bg-blush p-7 sm:p-10 md:p-12">
             <h2 className="display text-[clamp(2.2rem,4.5vw,3.6rem)]">
               Talk <em>to us.</em>
@@ -54,29 +47,6 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="space-y-10">
-            <div>
-              <p className="eyebrow text-rose">Looking for something specific?</p>
-              <ul className="mt-5 divide-y divide-wine/15 border-y border-wine/15">
-                {shortcuts.map((s) => (
-                  <li key={s.href}>
-                    <Link href={s.href} className="group flex items-center justify-between py-5">
-                      <span className="display text-3xl group-hover:italic">{s.label}</span>
-                      <ArrowUpRight className="h-5 w-5 transition group-hover:rotate-45" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {wa && (
-              <div className="space-y-3">
-                <p className="eyebrow text-rose">Direct</p>
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-lg underline-offset-4 hover:underline">
-                  <MessageCircle className="h-5 w-5" /> WhatsApp
-                </a>
-              </div>
-            )}
           </div>
         </div>
       </section>
