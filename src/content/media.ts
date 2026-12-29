@@ -35,7 +35,7 @@ export const videos = {
   fireHoop: video("fire-hoop-stage", "Fire hoop on stage"),
   whiteRoom: video("white-room-flow", "Flow in the white room"),
   semiClassical: video("semi-classical-expressions", "Semi-classical expressions"),
-  danceStudio: video("dance-studio-class", "Contemporary dance in the studio"),
+  danceStudio: video("dance-studio-class", "Dancing in a studio"),
   navarathri: video("navarathri-classical", "Classical dance at a Navarathri celebration", "landscape"),
   festivalJam: video("festival-hoop-jam", "Hooping together at a festival"),
   teachingFestival: video("teaching-at-festival", "Ryana showing a young hooper a move at a festival"),
